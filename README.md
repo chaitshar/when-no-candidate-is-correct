@@ -1,6 +1,6 @@
 # When No Candidate Is Correct: study archive
 
-**Update, November 2026 (release `v2.2`).** The follow-up study, "Lineups Without a Culprit: AI Judges Lower Their Bar When They See All the Answers Together", is in [`v2/`](v2/README.md): paper, plans, locked pools, raw replies and analysis code. Everything below describes the first study (release `v1.0`), which is unchanged.
+**Update, November 2026 (release `v2.4`).** The follow-up study, "Lineups Without a Culprit: LLM Judges Lower Their Criterion When Candidates Are Shown Together", is in [`v2/`](v2/README.md). The current manuscript, its arXiv source and the scripts that generate its figures and numbers are in [`v2/paper_conf/`](v2/paper_conf/); the re-analysis it relies on is in [`v2/reanalysis/`](v2/reanalysis/). Everything below describes the first study (release `v1.0`), which is unchanged.
 
 Data, code and records for the preprint "When No Candidate Is Correct: Pooled Selection Raises False Choices by Claude Judges" by Chaitanya Sharma (`paper/main.pdf`).
 

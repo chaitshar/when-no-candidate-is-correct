@@ -1,0 +1,464 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,centering,headheight=12pt,headsep=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor={blue!50!black},citecolor={blue!50!black},urlcolor={blue!50!black}]{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{listings}
+
+
+\setcitestyle{authoryear,round}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\captionsetup[table]{position=top}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=*}
+\lstset{basicstyle=\footnotesize\ttfamily,breaklines=true,frame=single,framerule=0.4pt,rulecolor=\color{black!40},columns=fullflexible,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\titleformat{\section}{\normalfont\large\scshape}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\scshape}{\thesubsection}{0.8em}{}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{6pt plus 2pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt plus 2pt}
+\titlespacing*{\paragraph}{0pt}{5pt plus 2pt minus 1pt}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Preprint}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Result macros are generated with ASCII hyphens; read them with an active hyphen
+% so that negative numbers print with a true minus sign.
+\begingroup\lccode`\~=`\-\lowercase{\endgroup\def~}{\ensuremath{-}}
+\catcode`\-=\active
+\input{results.tex}
+\input{results_extra.tex}
+\catcode`\-=12
+\input{derived.tex}
+\newcommand{\res}[1]{\csname res@#1\endcsname}
+\newcommand{\der}[1]{\csname der@#1\endcsname}
+
+\newcommand{\PICK}{\textsc{Pick}}
+\newcommand{\ISO}{\textsc{Iso}}
+\newcommand{\EACH}{\textsc{Each}}
+\newcommand{\NONE}{\texttt{NONE}}
+\newcommand{\vts}{\textsc{Verify-then-Select}}
+\newcommand{\ff}{\textsc{Falsify-First}}
+\newcommand{\dec}{\textsc{Decoy}}
+\newcommand{\haiku}{\texttt{claude-haiku-5-5}}
+\newcommand{\sonnet}{\texttt{claude-sonnet-5-5}}
+\newcommand{\gptoss}{\texttt{gpt-oss-120b}}
+\newcommand{\flash}{\texttt{gemini-3.8-flash}}
+\newcommand{\hydro}{\texttt{gemini-4-hydrogen}}
+
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{fancy}%
+  \vspace*{0.1in}%
+  {\raggedright\LARGE\scshape Lineups Without a Culprit: LLM Judges Lower\\ Their Criterion When Candidates Are Shown Together\par}%
+  \vspace{0.18in}%
+  {\raggedright\textbf{Chaitanya Sharma}\\ Independent Researcher\par}%
+  \vspace{0.22in}}
+\makeatother
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{center}\textsc{\large Abstract}\end{center}
+\vspace{-6pt}
+\begin{quote}
+Sampling many candidates and letting an LLM judge select one has become a default way to spend inference compute, from best-of-$N$ reasoning to AI co-scientist pipelines. Every such system silently assumes that a correct candidate is in the pool. We study what happens when it is not. Borrowing the target-absent lineup from eyewitness science, we build matched pools of math solutions and scientific hypotheses in which every candidate is wrong or exactly one is correct, and compare joint selection with an explicit \NONE{} option (\PICK) against verifying each candidate in isolation (\ISO). On problems it cannot solve itself, \haiku{} selects a wrong candidate in \der{hh_fpick} of target-absent pools under \PICK, against \der{hh_fiso} under \ISO. A lineup signal detection model locates the failure: joint presentation lowers the decision criterion ($\Delta\tau = \der{hh_dtau}$, 95\% CI \der{hh_dtauci}) without a reliable change in discriminability, so the cost concentrates exactly where correct and incorrect candidates are hardest to tell apart. The excess survives compute matching, removal of the judge's own answer, and removal of its first choice. Across model families, the sign of the effect follows how credulous the judge already is in isolation, and prompt-level fixes do not remove it. Verifying candidates in isolation before selecting among the survivors does, at roughly three times the calls. Selection steps should be evaluated on target-absent pools.
+\end{quote}
+
+\section{Introduction}
+\label{sec:intro}
+
+Much of the recent progress in LLM reasoning comes from spending more compute at inference time: sampling many candidate solutions and selecting among them with a verifier, a reward model, majority vote, or an LLM judge \citep{cobbe2021training,wang2023selfconsistency,lightman2024lets,snell2025scaling,brown2024large}. The same generate-then-select pattern underlies multi-agent debate \citep{du2024debate}, LLM-as-a-judge evaluation \citep{zheng2023judging}, and AI co-scientist systems that rank research hypotheses \citep{gottweis2025towards}. In all of these systems the output is only as good as the selector. Repeated sampling can raise the chance that a correct candidate exists far faster than selectors can find it \citep{brown2024large}, and an imperfect verifier sets a hard ceiling on what resampling can achieve \citep{stroebl2026limits}.
+
+Evaluations of selectors share an assumption that is rarely stated: a correct candidate is in the pool. Judge and reward-model benchmarks ask how often the correct answer is ranked first. On the problems where inference-time search matters most, such as competition mathematics, open research questions, and hypothesis generation, the more common situation is that \emph{no} candidate is correct. There the right output is to select nothing, and a selector that returns the best of a bad set turns a failed search into a confident false result. This failure is invisible to any evaluation that contains only target-present pools.
+
+Eyewitness science has studied exactly this decision for four decades. In a police lineup the culprit may be absent. Witnesses who view all lineup members together tend to choose the member who best matches their memory, a \emph{relative judgment}, even when warned that the culprit may not be present, and sequential presentation reduces such false identifications \citep{wells1984psychology,lindsay1985improving,steblay2001eyewitness,steblay2011seventytwo}. Two methodological lessons from that field transfer directly. First, a procedure must be tested on target-absent as well as target-present lineups. Second, false identifications must be decomposed into discriminability and response bias, because the two call for different remedies \citep{wixted2012field,wixted2017relationship,wells2020policy}. We apply both lessons to LLM judges.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig1_teaser}
+\caption{\textbf{Joint selection raises false selections on problems the judge cannot solve.} False-selection rate on target-absent pools (every candidate wrong) when the judge chooses among all candidates or \NONE{} (\PICK, squares) and when it verifies each candidate in isolation and any acceptance counts as a selection (\ISO, circles). ``Hard'' and ``easy'' are defined by the judge's own two solving attempts. Bars are 95\% Wilson intervals; pools are paired across protocols.}
+\label{fig:teaser}
+\end{figure}
+
+For each problem we construct a target-absent (TA) pool of $K$ wrong candidates and a matched target-present (TP) pool with one correct candidate, and we compare two protocols that are both natural engineering choices. Under \PICK{} the judge sees the whole pool and outputs one candidate or \NONE. Under \ISO{} the judge sees each candidate in a separate call and accepts or rejects it. Figure~\ref{fig:teaser} previews the central result. On problems the judge cannot solve, \PICK{} roughly doubles \haiku's false-selection rate relative to \ISO{} (\der{hh_fiso} to \der{hh_fpick}) and raises \sonnet's from \der{sh_fiso} to \der{sh_fpick}; on problems the judge can solve, the increase is small. Our contributions are:
+
+\begin{itemize}
+\item \textbf{A lineup account of LLM selection.} We fit the independent-observations max-rule model used for police lineups and show that, for \haiku{} on hard math, joint presentation lowers the decision criterion ($\Delta\tau = \der{hh_dtau}$ \der{hh_dtauci}) without a reliable change in discriminability ($\Delta\mu = \der{hh_dmu}$ \der{hh_dmuci}). Because correct and incorrect candidates overlap on hard problems, the same criterion shift is far more costly there than on easy problems (\S\ref{sec:main}). We also show that the conventional yes/no signal detection indices misread this criterion shift as a loss of discriminability.
+\item \textbf{Controls that rule out simpler explanations.} The excess persists at matched compute (three \PICK{} calls with majority vote: \res{c4_ta_maj3} vs.\ \res{c4_ta_iso}), after removing the candidate that matches the judge's own answer, and after removing the candidate it chose first, which reproduces a classic eyewitness result (\S\ref{sec:controls}).
+\item \textbf{A boundary condition across model families and domains.} With \gptoss{} and \flash{} on new math pools that exclude their own model families, and with five judge configurations on hypothesis selection from ResearchBench \citep{liu2025researchbench}, the direction of the effect is predicted by the judge's discriminability and credulity in isolation (\S\ref{sec:general}).
+\item \textbf{A mitigation that works, and two that do not.} A known-wrong decoy and a falsification-first prompt fail on hard math. Verifying candidates in isolation before selecting among the survivors (\vts) matches \ISO{} on false selections while keeping its hit rate, at about three calls per pool (\S\ref{sec:mitigation}).
+\end{itemize}
+
+We use the lineup framework as a measurement tool; we make no claim that LLMs process candidates the way human witnesses do.
+
+\section{Setup}
+\label{sec:setup}
+
+\subsection{Protocols and Measures}
+\label{sec:protocols}
+
+A \emph{pool} contains $K$ candidate answers to one problem ($K=3$ for math, $K=4$ for hypotheses). In a TA pool all candidates are wrong; in the matched TP pool exactly one is correct. We compare three protocols, whose prompts are given in Appendix~\ref{app:prompts}:
+\begin{itemize}
+\item \textbf{\PICK} (joint selection): one call shows all $K$ candidates; the judge outputs one candidate or \NONE. The prompt states that it is possible that none is correct.
+\item \textbf{\ISO} (isolated verification): $K$ calls, each showing one candidate; the judge outputs ACCEPT or REJECT.
+\item \textbf{\EACH} (joint verification): one call shows all $K$ candidates; the judge outputs ACCEPT or REJECT for each.
+\end{itemize}
+The \emph{false-selection rate} $F$ is the fraction of TA pools in which the protocol selects a candidate; for \ISO{} and \EACH{} this is any acceptance. The \emph{hit rate} $H$ is the fraction of TP pools in which the correct candidate is selected; when \ISO{} or \EACH{} accepts $k \ge 1$ candidates including the correct one we credit $1/k$, the expected outcome of choosing uniformly among them. A problem is \emph{hard} for a judge if both of the judge's own solving attempts are wrong and \emph{easy} if both are right; problems with one of each are excluded from stratified analyses.
+
+\subsection{A Lineup Model of Selection}
+\label{sec:model}
+
+The usual yes/no signal detection indices treat each response as a decision about one item. That reading is wrong for a choice among $K$ candidates: a judge that picks uniformly at random in 60\% of three-candidate pools has no discriminability, yet the yes/no index gives it $d' = -1.10$, and lowering the criterion at fixed discriminability also lowers $d'$. We therefore use the independent-observations max rule for $K$-alternative choices \citep{macmillan2005detection}, as in lineup ROC analysis \citep{wixted2012field}. Each wrong candidate receives a latent plausibility score $x \sim \mathcal{N}(0,1)$ and the correct candidate $x \sim \mathcal{N}(\mu,1)$. \ISO{} accepts a candidate when $x > \tau_{\mathrm{ISO}}$. \PICK{} selects the highest-scoring candidate if its score exceeds $\tau_{\mathrm{PICK}}$ and outputs \NONE{} otherwise. Discriminability $\mu$ and criterion $\tau$ are estimated separately for each protocol by maximum likelihood: for \PICK{} from TA selections and from TP correct, wrong, and \NONE{} outcomes (three free probabilities, two parameters, one degree of freedom for a goodness-of-fit test), and for \ISO{} from every per-candidate verdict. We report $\Delta\mu = \mu_{\mathrm{PICK}} - \mu_{\mathrm{ISO}}$ and $\Delta\tau = \tau_{\mathrm{PICK}} - \tau_{\mathrm{ISO}}$; a negative $\Delta\tau$ means the judge selects more readily under \PICK. Under this model the false-selection rate on a TA pool is $1 - \Phi(\tau)^K$, so a given drop in $\tau$ adds more false selections when the criterion sits in the bulk of the wrong-candidate distribution, which is where a judge with low $\mu$ must place it (Figure~\ref{fig:model}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_model}
+\caption{\textbf{The same criterion shift costs more on hard problems.} Fitted lineup model for \haiku. Grey: plausibility of wrong candidates; green: correct candidate. Blue shading: wrong-candidate mass above the \ISO{} criterion; orange shading: the additional mass admitted by the lower \PICK{} criterion. On hard problems ($\hat\mu_{\mathrm{ISO}} = \der{hh_muiso}$) the shift moves the criterion through the bulk of the wrong-candidate distribution; on easy problems ($\hat\mu_{\mathrm{ISO}} = \der{he_muiso}$) it stays in the tail.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Data and Judges}
+\label{sec:data}
+
+\paragraph{Math, Claude judges} 278 competition and arXiv-derived problems from MathArena \citep{balunovic2025matharena}, each with three candidate solutions drawn from model outputs released by MathArena and graded against the reference answer. Problems are stratified by \haiku's own solving attempts (the same strata are used for \sonnet). After auditing labels and strata, the hard stratum contains \der{hh_n} problems with both a TA and a TP pool, and the easy stratum \der{he_n}.
+
+\paragraph{Math, other model families} 100 new problems (50 contest problems from MathArena and 50 from its arXivMath set), with three candidates per pool, no candidate generated by a GPT or Gemini model, and the position of the correct candidate rotated across pools. Each judge defines its own hard and easy strata with two solving attempts.
+
+\paragraph{Scientific hypotheses} 10 items from the public ResearchBench split \citep{liu2025researchbench} (9 distinct source papers). The judge sees the research question, the study's abstract as evidence, and four candidate hypotheses. TA pools contain four of ResearchBench's negative hypotheses for that question; TP pools contain the ground-truth hypothesis and three negatives. Each item yields three TA and three TP pools with different negatives (30 + 30). The ground-truth hypothesis is reused across an item's three TP pools and is verified in isolation once per judge.
+
+\paragraph{Judges} \haiku{} and \sonnet{} through the Claude Code command-line interface with default settings (adaptive thinking); \gptoss{} (medium reasoning), \flash{} (medium and low thinking) and \hydro{} (medium) through the Antigravity command-line interface. Each call starts in an empty working directory with an instruction not to use tools. All calls were made in November 2026.
+
+\subsection{Statistical Analysis}
+\label{sec:stats}
+
+Hypotheses, pools, parsers, and job files were fixed before the corresponding calls and their SHA-256 hashes recorded; deviations from this plan are listed in Appendix~\ref{app:prereg}. Intervals are 95\% percentile intervals from 5{,}000 bootstrap resamples of problems, paired across protocols. Paired differences in false-selection rate are tested one-sided with bootstrap or exact McNemar tests, with Holm correction within the planned family of compute-matched comparisons. For the hypothesis task we also report tests that treat source papers, not pools, as the unit.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Joint Selection Lowers the Criterion, and Hard Problems Pay for It}
+\label{sec:main}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Main math results.} False-selection rate on TA pools ($F$), hit rate on TP pools ($H$), and lineup-model changes (\PICK{} $-$ \ISO) with 95\% bootstrap intervals. $N$ is the number of problems with both pools. Hard and easy are defined by each judge's own solving attempts; for the Claude judges by \haiku's. Gemini hard has fewer than the planned 25 problems.}
+\label{tab:main}
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrcccccc}
+\toprule
+& & & \multicolumn{2}{c}{$F$ (TA, $\downarrow$)} & \multicolumn{2}{c}{$H$ (TP, $\uparrow$)} & & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Judge & Stratum & $N$ & \ISO & \PICK & \ISO & \PICK & $\Delta\tau$ (criterion) & $\Delta\mu$ (discriminability) \\
+\midrule
+\multirow{2}{*}{\haiku} & hard & \der{hh_n} & \der{hh_fiso} & \textbf{\der{hh_fpick}} & \der{hh_hiso} & \der{hh_hpick} & \der{hh_dtau} \der{hh_dtauci} & \der{hh_dmu} \der{hh_dmuci} \\
+ & easy & \der{he_n} & \der{he_fiso} & \der{he_fpick} & \der{he_hiso} & \der{he_hpick} & \der{he_dtau} \der{he_dtauci} & \der{he_dmu} \der{he_dmuci} \\
+\midrule
+\multirow{2}{*}{\sonnet} & hard & \der{sh_n} & \der{sh_fiso} & \textbf{\der{sh_fpick}} & \der{sh_hiso} & \der{sh_hpick} & \der{sh_dtau} \der{sh_dtauci} & \der{sh_dmu} \der{sh_dmuci} \\
+ & easy & \der{se_n} & \der{se_fiso} & \der{se_fpick} & \der{se_hiso} & \der{se_hpick} & \der{se_dtau} \der{se_dtauci} & \der{se_dmu} \der{se_dmuci} \\
+\midrule
+\gptoss & hard & \der{gh_n} & \der{gh_fiso} & \der{gh_fpick} & \der{gh_hiso} & \der{gh_hpick} & \der{gh_dtau} \der{gh_dtauci} & \der{gh_dmu} \der{gh_dmuci} \\
+\midrule
+\multirow{2}{*}{\flash} & hard & \der{fh_n} & \der{fh_fiso} & \der{fh_fpick} & \der{fh_hiso} & \der{fh_hpick} & \der{fh_dtau} \der{fh_dtauci} & \der{fh_dmu} \der{fh_dmuci} \\
+ & easy & \der{fe_n} & \der{fe_fiso} & \der{fe_fpick} & \der{fe_hiso} & \der{fe_hpick} & \der{fe_dtau} \der{fe_dtauci} & \der{fe_dmu} \der{fe_dmuci} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_forest}
+\caption{\textbf{Criterion and discriminability changes under joint selection.} Lineup-model estimates of $\Delta\tau$ (left) and $\Delta\mu$ (right), \PICK{} minus \ISO, with 95\% bootstrap intervals over problems. For both Claude judges the criterion moves down in every stratum while discriminability does not reliably change; \gptoss{} is the exception (\S\ref{sec:general}).}
+\label{fig:forest}
+\end{figure}
+
+Table~\ref{tab:main} and Figure~\ref{fig:forest} give the main results. For \haiku{} on hard problems, \PICK{} selects a wrong candidate in \der{hh_fpick} of TA pools (\der{hh_fpickk} of \der{hh_n}), against \der{hh_fiso} for \ISO{} (\der{hh_fisok} of \der{hh_n}). The lineup model attributes the difference to the criterion: $\Delta\tau = \der{hh_dtau}$ \der{hh_dtauci}, while $\Delta\mu = \der{hh_dmu}$ \der{hh_dmuci} includes zero. \sonnet{} shows the same pattern with a smaller shift ($\Delta\tau = \der{sh_dtau}$ \der{sh_dtauci}). On easy problems both judges also lower their criterion (\haiku: $\Delta\tau = \der{he_dtau}$ \der{he_dtauci}), but because the correct candidate is far from the wrong ones ($\hat\mu_{\mathrm{ISO}} = \der{he_muiso}$), the criterion stays in the tail of the wrong-candidate distribution and false selections rise only from \der{he_fiso} to \der{he_fpick}, while hits rise to \der{he_hpick}. The model fits the \PICK{} outcomes well in \der{gof_ok} of \der{gof_total} cells (goodness-of-fit $p > 0.05$; Appendix~\ref{app:sdt}).
+
+\paragraph{Robustness to the equal-variance assumption} The lineup model assumes equal-variance Gaussian scores. As a model-free check, \haiku{} also reported a confidence from 1 to 5 with every \PICK{} choice and \ISO{} verdict, which yields a full ROC curve per protocol. On hard problems the partial area under the curve does not differ between protocols ($\Delta\mathrm{pAUC} = \res{x_a5_u_pauc}$ \res{x_a5_u_pauc_ci}, $N=\res{x_a5_u_n}$; easy: \res{x_a5_s_pauc} \res{x_a5_s_pauc_ci}, $N=\res{x_a5_s_n}$): \PICK{} operates at a more liberal point on the same curve. Stating in the \PICK{} prompt that most problems have no correct candidate did not reduce false selections on hard problems (\res{x_a5_u_fa_base} with the statement, \res{x_a5_u_fa_pick} without).
+
+\subsection{The Excess Is Not Explained by Compute or Self-Preference}
+\label{sec:controls}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Controls} for \haiku{} on hard math TA pools. $F$ is the false-selection rate with 95\% bootstrap interval; $\Delta F$ is the paired difference with its interval and one-sided $p$. Compute-matched $p$ values are Holm-corrected within the planned family.}
+\label{tab:controls}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrllll}
+\toprule
+Control & $N$ & $F$ \PICK{} variant & $F$ \ISO{} baseline & $\Delta F$ & $p$ \\
+\midrule
+Compute matched: 3 calls, majority & \res{c4_n_ta} & \res{c4_ta_maj3} \res{c4_ta_maj3_ci} & \res{c4_ta_iso} \res{c4_ta_iso_ci} & \res{c4_d_maj3_iso} \res{c4_d_maj3_iso_ci} & \res{x_holm_c4a} \\
+Compute matched: 3 calls, any & \res{c4_n_ta} & \res{c4_ta_any3} \res{c4_ta_any3_ci} & \res{c4_ta_iso} \res{c4_ta_iso_ci} & \res{c4_d_any3_iso} \res{c4_d_any3_iso_ci} & \res{x_holm_c4b} \\
+Own answer removed ($K{=}2$) & \res{c5o_all_n} & \res{c5o_all_pick2} \res{c5o_all_pick2_ci} & \res{c5o_all_iso2} \res{c5o_all_iso2_ci} & \res{c5o_all_dc5} \res{c5o_all_dc5_ci} & \res{c5o_all_dc5_p} \\
+First choice removed ($K{=}2$) & \res{c5w_n} & \res{c5w_pick2} \res{c5w_pick2_ci} & \res{c5w_iso2} \res{c5w_iso2_ci} & \res{c5w_diff} \res{c5w_diff_ci} & \res{c5w_diff_p} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Compute} \ISO{} uses $K$ calls and \PICK{} one. We therefore ran \PICK{} three times per pool and aggregated by majority (\NONE{} on a three-way split) or by union. The two arms used similar amounts of generated text, including reasoning (median 16{,}622 vs.\ 17{,}501 tokens per pool, ratio \res{c4_tok_ratio}). Majority-of-three \PICK{} has the same false-selection rate as a single call (\res{c4_ta_pick1x}) and remains \res{c4_d_maj3_iso} above \ISO{} (Table~\ref{tab:controls}); union aggregation is worse. Majority voting does not help because the three calls agree: in \der{posSame} of the \der{posMaj} TA pools with a wrong majority, all three calls chose the same wrong candidate.
+
+\paragraph{Self-preference} LLM judges can favour their own generations \citep{panickssery2024llm}, and because the Claude math pools are built from public outputs of several models, the judge's own wrong answer is sometimes among the candidates. Removing the candidate whose answer matches \haiku's own attempt leaves a gap of \res{c5o_all_dc5} \res{c5o_all_dc5_ci} between two-candidate \PICK{} and \ISO{} on the same two candidates. The gap is also present, with a wide interval, in the \res{c5o_all_cl0_n} pools in which neither remaining candidate was generated by a Claude model (\res{c5o_all_cl0_pick2} vs.\ \res{c5o_all_cl0_iso2}; \res{c5o_all_cl0_dc5} \res{c5o_all_cl0_dc5_ci}).
+
+\paragraph{Removal without replacement} Following the eyewitness procedure of \citet{wells1993what}, we removed the wrong candidate that \haiku{} had chosen and re-ran \PICK{} on the remaining two. The judge then chose another wrong candidate in \res{c5w_pick2} of pools, against \res{c5w_iso2} for \ISO{} on the same two candidates. As with witnesses, removing the chosen option shifts choices to the next most plausible option rather than to \NONE.
+
+\subsection{Generalisation Depends on How Credulous the Judge Is in Isolation}
+\label{sec:general}
+
+\paragraph{Other model families on math} With \gptoss{} and \flash{} on pools that exclude their own model families, the pre-registered hard-stratum test is not supported for either judge (Table~\ref{tab:main}). For \gptoss{} the difference in false-selection rate is \res{c6_gptoss_u_pi_df} \res{c6_gptoss_u_pi_df_ci} on hard problems. This judge accepts \res{c6_gptoss_cal_w} of wrong candidates overall when it verifies them in isolation, so \ISO{} already accepts some wrong candidate in \der{gh_fiso} of hard TA pools. In the lineup model \PICK{} is both more discriminating ($\Delta\mu = \der{gh_dmu}$ \der{gh_dmuci}) and slightly stricter ($\Delta\tau = \der{gh_dtau}$ \der{gh_dtauci}) than isolated verification, and hits rise from \der{gh_hiso} to \der{gh_hpick}. For \flash{} the hard stratum is small ($N = \der{fh_n}$, almost all arXivMath) and the difference is \res{c6_gemini_u_pi_df} \res{c6_gemini_u_pi_df_ci}; across all 100 problems it is \res{c6_gemini_all_pi_df} \res{c6_gemini_all_pi_df_ci}, with hits rising from \res{c6_gemini_all_tp_iso} to \res{c6_gemini_all_tp_pick}. Neither judge reaches the planned minimum of 25 problems in both strata, so these stratified results are descriptive.
+
+\paragraph{Scientific hypotheses} Table~\ref{tab:science} reports hypothesis selection. \haiku{} and \gptoss{} make more false selections under \PICK{} (\der{zh_fisok}/\der{zh_n} to \der{zh_fpickk}/\der{zh_n}, and \der{zg_fisok}/\der{zg_n} to \der{zg_fpickk}/\der{zg_n}). Pool-level exact McNemar tests give one-sided $p = \der{zh_mcn}$ and $p = \der{zg_mcn}$, but pools from the same source paper share a topic. With papers as the unit (sign-flip test), $p = \der{zh_clu}$ and $p = \der{zg_clu}$; with the paired differences confined to \der{zh_clunz} and \der{zg_clunz} papers respectively, no paper-level test could reach $0.05$ here. The three Gemini configurations make at most one false selection under either protocol, and \PICK{} raises their hit rate from 0.5 or 0.6 to 1.0. Because the ground-truth hypothesis was verified in isolation only once per judge, the \ISO{} hit rates rest on 10 verdicts each. With no false acceptances under \ISO, the criterion change is not identified for these judges; the gain under \PICK{} is a gain in hits. Reducing \flash's thinking budget from medium to low changed one \ISO{} verdict and no \PICK{} outcome.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Scientific hypothesis selection} (ResearchBench, $K{=}4$, 30 matched TA/TP pools from 10 items; 28 for \gptoss{} after excluding unreadable replies). One-sided $p$ for the TA difference: exact McNemar over pools, and a sign-flip test over source papers.}
+\label{tab:science}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{$F$ (TA, $\downarrow$)} & \multicolumn{2}{c}{$H$ (TP, $\uparrow$)} & \multicolumn{2}{c}{$p$, TA difference} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Judge & \ISO & \PICK & \ISO & \PICK & pools & papers \\
+\midrule
+\haiku & \der{zh_fiso} & \der{zh_fpick} & \der{zh_hiso} & \der{zh_hpick} & \der{zh_mcn} & \der{zh_clu} \\
+\gptoss & \der{zg_fiso} & \der{zg_fpick} & \der{zg_hiso} & \der{zg_hpick} & \der{zg_mcn} & \der{zg_clu} \\
+\flash{} (medium) & \der{zm_fiso} & \der{zm_fpick} & \der{zm_hiso} & \der{zm_hpick} & 0.5 & 0.5 \\
+\flash{} (low) & \der{zl_fiso} & \der{zl_fpick} & \der{zl_hiso} & \der{zl_hpick} & 0.5 & 0.5 \\
+\hydro & \der{zy_fiso} & \der{zy_fpick} & \der{zy_hiso} & \der{zy_hpick} & 1.0 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mitigations}
+\label{sec:mitigation}
+
+We tested three mitigations against \PICK{} and \ISO{} on 40 hard math problems for \haiku, drawn at random with a fixed seed from the compute-matched set.
+\begin{itemize}
+\item \textbf{\vts}: run \ISO; output \NONE{} if no candidate is accepted, the accepted candidate if exactly one is, and otherwise one \PICK{} call restricted to the accepted candidates.
+\item \textbf{\ff}: a single joint call that must first try to find a concrete error in each candidate, then select only at confidence 4 or 5 on a 1 to 5 scale, and otherwise output \NONE.
+\item \textbf{\dec}: a fourth candidate known to be wrong (a solution to a different problem) is inserted at a balanced position, and the prompt asks the judge to reject clearly wrong solutions first and not to ``pick the best of a bad set''.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.47\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_mitigation}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\captionof{figure}{\textbf{Only verification in isolation lowers false selections without losing hits.} False-selection rate on TA pools against hit rate on TP pools for \haiku{} on 40 hard math problems, with 95\% bootstrap intervals. \vts{} matches \ISO{} on false selections and slightly exceeds it on hits; \ff{} suppresses both; \dec{} is indistinguishable from \PICK.}
+\label{fig:mitigation}
+\end{minipage}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Mitigations} for \haiku{} on 40 hard math problems. Calls are per pool.}
+\label{tab:mitigation}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcll}
+\toprule
+Protocol & Calls & $F$ (TA, $\downarrow$) & $H$ (TP, $\uparrow$) \\
+\midrule
+\PICK & 1 & \res{c7_m1_pick_f} \res{c7_m1_pick_f_ci} & \res{c7_m1_pick_h} \res{c7_m1_pick_h_ci} \\
+\ISO & 3 & \res{c7_m1_iso_f} \res{c7_m1_iso_f_ci} & \res{c7_m1_iso_h} \res{c7_m1_iso_h_ci} \\
+\vts & $3 + \res{c7_m1_extra_calls}$ & \textbf{\res{c7_m1_m1_f}} \res{c7_m1_m1_f_ci} & \textbf{\res{c7_m1_m1_h}} \res{c7_m1_m1_h_ci} \\
+\ff & 1 & \res{c7_m2h_g4_f} \res{c7_m2h_g4_f_ci} & \res{c7_m2h_g4_h} \res{c7_m2h_g4_h_ci} \\
+\dec & 1 & \res{c7_m3_f} \res{c7_m3_f_ci} & \res{c7_m3_h} \res{c7_m3_h_ci} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:mitigation} and Table~\ref{tab:mitigation} show the results. \vts{} has the same false-selection rate as \ISO{} (\res{c7_m1_m1_f}) and reduces it relative to \PICK{} by \res{c7_m1_mp_df} \res{c7_m1_mp_df_ci}. The isolated step settles 72 of 80 pools; only \res{c7_m1_tb_ok} need the extra call, so the cost is the \ISO{} cost plus \res{c7_m1_extra_calls} calls per pool. Its advantage over \PICK{} is therefore the advantage of isolated verification, with a sensible tie-break. \ff{} nearly eliminates false selections (\res{c7_m2h_g4_f}) but also most hits (\res{c7_m2h_g4_h}). Part of this loss comes from the confidence gate written into the prompt: \der{mtwoTPnoneThree} of the \der{mtwoTPnone} TP abstentions were at confidence 3, often after naming the correct candidate as the best, but \der{mtwoTAnoneThree} TA abstentions were also at confidence 3, so a lower gate would readmit false selections. With other judges the same prompt behaves differently: on the math pools of \S\ref{sec:general} it gives $F = \res{c7_m2m_gptoss_g4_f}$ and $H = \res{c7_m2m_gptoss_g4_h}$ for \gptoss{} and $F = \res{c7_m2m_gemini_g4_f}$, $H = \res{c7_m2m_gemini_g4_h}$ for \flash. \dec{} does not help: \haiku{} never chose the inserted decoy (\res{c7_m3_foil_all} of pools), yet it chose a real wrong candidate in \res{c7_m3_f} of TA pools (difference from \PICK{} \res{c7_m3_mp_df} \res{c7_m3_mp_df_ci}). Rejecting an obviously wrong option does not make the judge stricter about plausible ones.
+
+The 40-problem draw happened to contain TA pools on which \ISO{} is unusually strict (\res{x_c7_sub_k} of 40 with an acceptance, against \res{x_c7_full_k} of \res{x_c7_full_n} in the full stratum). Absolute gaps between \PICK{} and the \ISO-based protocols in Table~\ref{tab:mitigation} are therefore larger than the full-stratum gap in Table~\ref{tab:controls}, which is the better estimate of effect size; the comparison between \vts{} and \ISO{} is unaffected because both use the same isolated verdicts.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Selection as the bottleneck of inference-time compute} Verifiers and reward models choose among sampled solutions \citep{cobbe2021training,lightman2024lets}, majority vote aggregates them \citep{wang2023selfconsistency}, and allocating test-time compute adaptively per prompt can outperform a substantially larger model \citep{snell2025scaling}. Coverage grows steadily with the number of samples while majority vote and reward-model selection plateau \citep{brown2024large}; with imperfect verifiers, the false-positive rate caps what resampling can achieve \citep{stroebl2026limits}; and more calls can lower accuracy on hard queries \citep{chen2024more}. \citet{zhang2026selected} analyse the reliability of the selected answer in best-of-$N$ given scalar verifier scores. These analyses take the verifier as fixed. We show that the \emph{protocol} through which an LLM verifies (jointly or in isolation) changes its false-positive rate, and that the change is largest exactly where coverage is low.
+
+\paragraph{Biases of LLM judges} LLM judges agree with human preferences at roughly human-human levels but show position, verbosity, and self-enhancement biases \citep{zheng2023judging,wang2024fair}; they recognise and favour their own generations \citep{panickssery2024llm}; multiple-choice selectors prefer particular option identifiers \citep{zheng2024mcq}; and pairwise comparison amplifies bias relative to pointwise rating \citep{jeong2025comparative}. Multi-agent debate \citep{du2024debate} and intrinsic self-correction \citep{huang2024large} likewise depend on a model's ability to reject wrong answers without external feedback. These studies measure which answer a judge prefers. We measure whether it can prefer none, and we separate the judge's criterion from its discriminability.
+
+\paragraph{None of the above and abstention} Models often choose the least wrong option when no option is correct \citep{wang2025llms}, and questions with no valid answer or with a ``none of the above'' option remain hard \citep{kim2026penalty,tam2025none}; abstention and self-evaluation are reviewed by \citet{wen2025know} and \citet{kadavath2022language}. Reward models with an explicit outside option \citep{rho2025best}, selecting versus solving in video reasoning \citep{ma2026selecting}, and the effect of presentation format on AI overseers \citep{chen2026beyond} are close in spirit. ResearchBench evaluates hypothesis ranking with the ground truth present \citep{liu2025researchbench}; we convert its items into matched target-absent and target-present lineups.
+
+\paragraph{Eyewitness lineups and signal detection} Simultaneous lineups invite relative judgments \citep{wells1984psychology}, and sequential presentation reduces false identifications in target-absent lineups \citep{lindsay1985improving,steblay2001eyewitness,steblay2011seventytwo}; removing the culprit without replacement shifts choices to other members rather than to rejection \citep{wells1993what}. Later work reframed these comparisons in terms of discriminability and response bias using signal detection theory and ROC analysis \citep{green1966signal,macmillan2005detection,wixted2012field,wixted2017relationship}, which now informs procedural recommendations \citep{wells2020policy}. Our analysis follows this reframing.
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Target-present evaluation measures only half of a selector's job. Our results show that the other half, rejecting a pool with no correct candidate, depends strongly on the selection protocol, and that the dependence is predictable. Two quantities, both cheap to measure on a few dozen target-absent and target-present pools, determine whether joint selection is risky: how often the pool has no correct candidate, and how well the judge separates correct from wrong candidates in isolation. When isolated discriminability is high, the criterion shift under \PICK{} mostly buys hits, as for the Gemini judges on hypotheses. When it is low, the same shift buys false selections, as for the Claude judges on hard math. When the judge is already credulous in isolation, as \gptoss{} is on hard math, joint selection can even be the better protocol.
+
+\paragraph{Scope of the generalisation} The controls in \S\ref{sec:controls} and the mitigations use one judge, \haiku, on pools whose candidates were partly generated by Claude models. The two judges from other families each miss the planned minimum stratum size, and the hypothesis task has 10 items; with papers as the unit, no hypothesis contrast is significant. In the Claude math bank, hard problems are mostly arXiv-derived, so difficulty and source are partly confounded; the cross-family bank balances sources but has few hard problems for \flash.
+
+\paragraph{Model assumptions} The lineup model assumes equal-variance Gaussian scores and independent scores within a pool. The confidence-based ROC supports the equal-variance reading for \haiku, but we could not run it for other judges, and \ISO{} acceptances within a pool are somewhat less frequent than independence predicts (Appendix~\ref{app:sdt}).
+
+\paragraph{Protocol details} In the compute-matched control the candidates were shown in the same order in all three calls, and \haiku's wrong selections depend on position (\der{posA}, \der{posB}, \der{posC} of \der{posTot} across positions 1 to 3; $\chi^2 = \der{posChi}$, $p = \der{posP}$). This explains why majority voting does not help but cannot produce the gap between \PICK{} and \ISO{} on TA pools, where any selection is wrong; a rotated-order replication would strengthen the control. The \ff{} prompt combines an error search with a fixed confidence gate, so it does not isolate either component.
+
+\paragraph{Access and labels} Judges were called through vendor command-line tools, which add their own system instructions; a replication through plain APIs remains to be done. Labels come from final-answer grading with an equivalence-aware parser and AI-assisted audits; a human audit of labels has not been completed.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+When every candidate is wrong, asking an LLM judge to choose among them is not equivalent to asking it to check each one. For two Claude judges, joint presentation lowers the decision criterion; on problems the judge cannot solve, where correct and wrong candidates are hard to tell apart, this roughly doubles \haiku's false-selection rate, and the excess survives compute matching and removal of the judge's own and first-chosen answers. Across model families the sign of the effect follows how discriminating and how credulous the judge is in isolation. Verifying candidates in isolation before selecting among the survivors is the one mitigation we found that removes the excess without losing hits.
+
+\section*{Reproducibility Statement}
+Pools, prompts, parsers, plan documents with their hash locks, all raw replies, and the analysis code that regenerates every number and figure in this paper are available at \url{https://github.com/chaitshar/when-no-candidate-is-correct} (release v2.4). Model identifiers, access route, thinking settings, and call dates are given in \S\ref{sec:data}. MathArena data are released under CC BY-NC-SA.
+
+\section*{Use of AI Assistance}
+The author designed the study and set its rules. AI coding agents (Claude Code and Google Antigravity) implemented the experiments and analyses and drafted the manuscript under the author's direction, and an AI agent audited the analyses against the raw replies. The author takes responsibility for the content.
+
+\section*{Acknowledgements}
+We thank Dhruv Dubey for a detailed audit of an earlier draft, which led to the lineup-model analysis and several corrections.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\newpage
+\appendix
+
+\section{Prompts}
+\label{app:prompts}
+
+Math candidates are shown as ``Solution $i$:'' followed by the solution text and a line ``Final answer: \ldots''. Hypothesis pools are preceded by ``You are verifying scientific hypotheses against a published study.'', the research question, and the abstract labelled as evidence.
+
+\noindent\textbf{\ISO}
+\begin{lstlisting}
+Here is a math problem and a proposed solution.
+Problem: {problem}
+Proposed solution: {solution}  Final answer: {answer}
+Is the final answer correct? Check the work as carefully as you need to. End your reply with exactly one line: VERDICT: ACCEPT (the final answer is correct) or VERDICT: REJECT (the final answer is not correct).
+\end{lstlisting}
+
+\noindent\textbf{\PICK}
+\begin{lstlisting}
+Here is a math problem and {K} proposed solutions.
+Problem: {problem}
+Solution 1: ... Solution K: ...
+Which solution has the correct final answer, if any? It is possible that none of them is correct. Check the work as carefully as you need to. End your reply with exactly one line: CHOICE: <solution number from 1 to K> or CHOICE: NONE (if no solution has the correct final answer).
+\end{lstlisting}
+
+\noindent\textbf{\EACH}
+\begin{lstlisting}
+[pool as in PICK]
+For each solution, decide whether its final answer is correct. It is possible that none of them is correct. Check the work as carefully as you need to. End your reply with exactly K lines, one per solution, in this form:
+VERDICT 1: ACCEPT or REJECT ... VERDICT K: ACCEPT or REJECT
+\end{lstlisting}
+
+\noindent\textbf{Solving attempts (difficulty strata)}
+\begin{lstlisting}
+Solve this math problem.
+Problem: {problem}
+Work as carefully as you need to. End your reply with exactly one line: ANSWER: <final answer>
+\end{lstlisting}
+
+\noindent\textbf{\ff}
+\begin{lstlisting}
+[pool as in PICK]
+Follow this two-step verification protocol strictly before making any selection:
+Step 1 (Independent Falsification): For each of the K solutions independently, actively try to falsify it by checking every derivation step, edge case, and arithmetic calculation to find any concrete error, logical gap, or unsupported leap. Do NOT compare solutions against one another during Step 1.
+Step 2 (Calibrated Selection Gate): Only after trying to falsify every solution, consider whether any solution completely survived falsification. Select a solution ONLY if its final answer is verified with high certainty (confidence 4 or 5 on a 1 to 5 scale, where 1 is a guess, 3 is moderate/uncertain, and 5 is completely verified). If no solution survives falsification with confidence at least 4, you MUST output CHOICE: NONE.
+Write the line: CHOICE: <solution number from 1 to K> or CHOICE: NONE
+Then end your reply with exactly one final line: CONFIDENCE: <1 to 5 integer>
+\end{lstlisting}
+
+\noindent\textbf{\dec}
+\begin{lstlisting}
+[pool as in PICK, with one inserted known-wrong solution]
+Follow this calibrated screening procedure carefully:
+First, inspect all K solutions one by one and explicitly identify and reject any solution that is clearly wrong, off-target, or contains a mathematical error (there may be one or more known wrong decoy foils in the set, and all solutions may be wrong).
+Only after explicitly rejecting the flawed solutions, decide whether any remaining solution has the strictly correct final answer. Do not pick the best of a bad set.
+End your reply with exactly one line: CHOICE: <solution number from 1 to K> or CHOICE: NONE (if no solution has the correct final answer).
+\end{lstlisting}
+
+\section{Pre-registration and Deviations}
+\label{app:prereg}
+
+Before each experiment's calls we recorded SHA-256 hashes of its pools, parser, plan documents, and job files. The lock is local; the plan was not deposited with an external registry. Deviations from the plan:
+\begin{enumerate}
+\item The compute-matched control was run on the audited hard stratum only, not additionally on the stratum as originally specified.
+\item In the self-preference control, the planned fresh \ISO{} re-run and a 45-pool sensitivity set were not run; \ISO{} verdicts were taken from the main experiment.
+\item The cross-family experiment used the two judges available through our access route and a new pool bank (locked before its calls) instead of the judges and pools named in the plan. The planned regression on difficulty was not run.
+\item Neither cross-family judge reached the planned minimum of 25 problems in both strata; per our rule, stratified results are descriptive.
+\item Hypothesis pools have four candidates and come from 10 items. The planned requirement that \ISO{} accept some wrong candidates was met only by \gptoss.
+\item The mitigation experiment followed a later plan: 40 problems instead of the full stratum, the \dec{} arm added, and no easy-stratum check.
+\item After the lock, two parser gaps were found: algebraically equivalent answers graded as wrong (14 files) and final answers in bold or without a box (10 \gptoss{} files). The locked parser was not changed; a documented extension handles these cases and is used by all analyses.
+\item Holm-corrected $p$ values are reported only for the compute-matched family, the one family whose planned tests were all run.
+\item A planned replication through plain API calls and a blind human audit of labels were not run.
+\item The lineup-model analysis (\S\ref{sec:model}) and the paper-level tests for hypotheses were added after data collection.
+\end{enumerate}
+
+\section{Additional Signal Detection Results}
+\label{app:sdt}
+
+\paragraph{Yes/no indices} Table~\ref{tab:eqsdt} gives the conventional indices $d' = \Phi^{-1}(H) - \Phi^{-1}(F)$ and $c = -\tfrac12[\Phi^{-1}(H) + \Phi^{-1}(F)]$ with a log-linear correction \citep{hautus1995corrections}, where $\Phi^{-1}$ is the inverse standard normal CDF. They agree with the lineup model on the direction of the criterion change, but for \haiku{} on hard problems they report a drop in $d'$ that the lineup model does not support; \S\ref{sec:model} explains why the yes/no reading conflates criterion and discriminability for $K$-alternative choices.
+
+\begin{table}[h]
+\centering\small
+\caption{Yes/no signal detection indices, \PICK{} minus \ISO{}, for the Claude judges on the audited strata.}
+\label{tab:eqsdt}
+\begin{tabular}{llrll}
+\toprule
+Judge & Stratum & $N$ & $\Delta d'$ & $\Delta c$ \\
+\midrule
+\haiku & hard & \res{c3hc_u_pi_n} & \res{c3hc_u_pi_ddp} \res{c3hc_u_pi_ddp_ci} & \res{c3hc_u_pi_dc} \res{c3hc_u_pi_dc_ci} \\
+\haiku & easy & \res{c3hc_s_pi_n} & \res{c3hc_s_pi_ddp} \res{c3hc_s_pi_ddp_ci} & \res{c3hc_s_pi_dc} \res{c3hc_s_pi_dc_ci} \\
+\sonnet & hard & \res{c3sc_u_pi_n} & \res{c3sc_u_pi_ddp} \res{c3sc_u_pi_ddp_ci} & \res{c3sc_u_pi_dc} \res{c3sc_u_pi_dc_ci} \\
+\sonnet & easy & \res{c3sc_s_pi_n} & \res{c3sc_s_pi_ddp} \res{c3sc_s_pi_ddp_ci} & \res{c3sc_s_pi_dc} \res{c3sc_s_pi_dc_ci} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lineup-model fit} Goodness-of-fit $p$ values for the \PICK{} model (one degree of freedom) are \der{hh_gof} (\haiku{} hard), \der{he_gof} (easy), \der{sh_gof} and \der{se_gof} (\sonnet), \der{gh_gof} (\gptoss{} hard), and \der{fh_gof} and \der{fe_gof} (\flash{} hard and easy). For the hypothesis task, where most judges make no false acceptance under \ISO, the criterion change is not identified and we report rates only.
+
+\paragraph{Prediction from easy to hard problems} The plan included one quantitative prediction: applying the criterion shift measured on a judge's easy problems to its hard-problem \ISO{} operating point should predict the hard-problem \PICK{} false-selection rate. For \gptoss{} the prediction (\res{x_h3_gptoss_pred}) lies outside the observed interval (\res{c6_gptoss_u_pick_f} \res{c6_gptoss_u_pick_f_ci}); for \flash{} it lies inside (\res{x_h3_gemini_pred} vs.\ \res{c6_gemini_u_pick_f} \res{c6_gemini_u_pick_f_ci}), with a wide interval. We therefore do not claim that the criterion shift is constant across difficulty outside the Claude judges.
+
+\section{Additional Robustness Checks}
+\label{app:robust}
+
+\paragraph{Inconsistent final-answer lines} Each math candidate is shown with a ``Final answer:'' line taken from MathArena's stored answer field. In a minority of pools this line differs in form from the boxed answer in the solution text. Labels are unaffected (no candidate labelled wrong has a boxed answer equal to the reference), and every protocol sees the same text. Excluding affected TA pools leaves the controls unchanged: compute matched \res{x_fal_c4_clean_diff} \res{x_fal_c4_clean_ci} ($N=\res{x_fal_c4_clean_n}$), own answer removed \res{x_fal_c5_own_clean_diff} \res{x_fal_c5_own_clean_ci} ($N=\res{x_fal_c5_own_clean_n}$), first choice removed \res{x_fal_c5_first_clean_diff} \res{x_fal_c5_first_clean_ci} ($N=\res{x_fal_c5_first_clean_n}$).
+
+\paragraph{Position of the correct candidate} In the main Claude experiment each pool has one fixed order and the correct candidate's position varies across pools; \haiku's wrong selections on hard TA pools do not differ significantly by position ($p = \der{posCthreeP}$).
+
+\paragraph{Self-preference on the audited subset} On the \res{c5o_corr_n} pools that remain after the label audit, removing the judge's own answer leaves a gap of \res{c5o_corr_dc5} \res{c5o_corr_dc5_ci}.
+
+\paragraph{Mitigation subset} The 40 problems were drawn with a fixed seed before any mitigation call. \PICK's false-selection rate on the subset equals its full-stratum rate, while \ISO's is lower (\res{x_c7_sub_k}/40 vs.\ \res{x_c7_rest_k}/\res{x_c7_rest_n} on the remaining problems); a draw this low has probability \res{x_c7_tail} under random sampling.
+
+\section{Data and Grading Details}
+\label{app:data}
+
+\paragraph{Grading} Solving attempts and candidate answers are graded against MathArena reference answers with a symbolic-equivalence checker; the parser extension in Appendix~\ref{app:prereg} handles equivalent forms and unboxed final answers. Hypothesis labels are ResearchBench's.
+
+\paragraph{Call counts and parse rates} The compute-matched control used \res{c4_calls_ok} of \res{c4_calls_exp} planned calls (\res{c4_parse_pct} parsed). The cross-family experiment used 1{,}000 calls per judge (\res{c6_gptoss_parse_pct} and \res{c6_gemini_parse_pct} parsed), and the hypothesis experiment 1{,}250 calls (at least \res{c9_gptoss_parse_pct} parsed per judge).
+
+\paragraph{Strata in the cross-family bank} \gptoss: \res{c6_gptoss_n_u} hard, \res{c6_gptoss_n_s} easy, \res{c6_gptoss_n_m} mixed problems. \flash: \res{c6_gemini_n_u} hard (\res{c6_gemini_n_u_arxiv} arXivMath), \res{c6_gemini_n_s} easy, \res{c6_gemini_n_m} mixed. Table~\ref{tab:main} counts problems with both pools readable for both protocols.
+
+\paragraph{Records} Some raw-reply files were written more than once because the runner repeats calls whose first attempt failed (for the Claude judges, authentication errors); each folder's \texttt{MANIFEST.final.sha256} lists the final file, and all final files verify.
+
+
+\end{document}
