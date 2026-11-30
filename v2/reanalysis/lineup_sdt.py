@@ -24,13 +24,14 @@ Two fits per arm:
 Boundary counts: 0.5 pseudo-successes per binary rate on n+1 trials (the Hautus
 log-linear rule the paper already uses); for the 3-outcome TP PICK events, 1/3
 pseudo-count per category. Parameters are bounded to [-6, 8].
-Bootstrap: 5000 problem resamples (seed 20261130), paired across arms.
+Bootstrap: 5000 problem resamples, paired across arms; seed (20261130, crc32 of the cell name) per cell.
 """
 import json
 import math
 import sys
 from functools import lru_cache
 
+import zlib
 import numpy as np
 from scipy import optimize, stats
 
@@ -258,7 +259,8 @@ def main():
         ev = list(cells[name].values())
         s = suff(ev)
         f = fit_cell(s)
-        ci = boot(ev, rng)
+        # one fixed seed per cell, so a change in one cell cannot move another cell's intervals
+        ci = boot(ev, np.random.default_rng([SEED, zlib.crc32(name.encode())]))
         rows[name] = {"suff": s, "fit": f, "ci95": ci, "iso_indep": iso_independence_check(ev),
                       "audit": AUDIT[name]}
         a = AUDIT[name]

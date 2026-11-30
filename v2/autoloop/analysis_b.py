@@ -252,7 +252,7 @@ def _insert_implicit_mul(expr: str) -> str:
     # 1) digit or ')' followed by '(', letter, or (for ')') digit
     # 2) letter (except known func before '(') followed by '('
     # 3) adjacent single-letter variables not part of known functions/constants
-    funcs = ("sqrt", "sin", "cos", "tan", "log", "ln", "exp", "abs")
+    funcs = ("sqrt", "sin", "cos", "tan", "log", "ln", "exp", "abs", "comb")
     known = set(funcs) | {"pi", "inf", "alpha", "beta", "gamma", "delta", "epsilon", "theta", "lambda", "mu", "nu", "rho", "sigma", "tau", "phi", "psi", "omega", "Omega"}
     tokens = re.findall(r"[A-Za-z]+|\d+(?:\.\d+)?|\*\*|[+\-*/(),]", expr)
     expanded: List[str] = []
@@ -275,7 +275,7 @@ def _insert_implicit_mul(expr: str) -> str:
 
 def _latex_to_py(s: str) -> str:
     s = _norm_math(s)
-    m = re.fullmatch(r"[A-Za-z]=([^=<>]+)", s)
+    m = re.fullmatch(r"[^=<>]+=([^=<>]+)", s)  # any left-hand side, e.g. "Var[a]=..." (fix 30 Nov 2026)
     if m:
         s = m.group(1)
     s = s.replace("\\cdot", "*").replace("\\times", "*").replace("\\div", "/")
@@ -283,6 +283,7 @@ def _latex_to_py(s: str) -> str:
     for _ in range(12):
         before = s
         s = _replace_cmd(s, "frac", "({0}/{1})", 2)
+        s = _replace_cmd(s, "binom", "comb({0},{1})", 2)  # fix 30 Nov 2026
         m_rt = re.search(r"\\rt\[([^\]]*)\]\{", s)
         if m_rt:
             i = m_rt.end() - 1
@@ -357,6 +358,10 @@ def _eval_ast_node(node: ast.AST, env: Dict[str, complex]) -> complex:
             return lv ** rv
         raise ValueError("unsupported binary op")
     if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Name) and node.func.id == "comb" and len(node.args) == 2:
+            n_v = _eval_ast_node(node.args[0], env)
+            k_v = _eval_ast_node(node.args[1], env)
+            return complex(math.comb(int(round(n_v.real)), int(round(k_v.real))))
         if not isinstance(node.func, ast.Name) or node.func.id not in _ALLOWED_FUNCS:
             raise ValueError("disallowed call")
         if node.keywords or len(node.args) != 1:
@@ -366,9 +371,41 @@ def _eval_ast_node(node: ast.AST, env: Dict[str, complex]) -> complex:
     raise ValueError(f"disallowed AST node: {type(node).__name__}")
 
 
+def _exact_eval(node: ast.AST) -> "Fraction":
+    """Exact rational evaluation for variable-free expressions (+, -, *, /, integer powers, comb)."""
+    from fractions import Fraction
+    if isinstance(node, ast.Expression):
+        return _exact_eval(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
+        return Fraction(node.value)
+    if isinstance(node, ast.Constant) and isinstance(node.value, float):
+        return Fraction(str(node.value))
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        v = _exact_eval(node.operand)
+        return v if isinstance(node.op, ast.UAdd) else -v
+    if isinstance(node, ast.BinOp):
+        lv, rv = _exact_eval(node.left), _exact_eval(node.right)
+        if isinstance(node.op, ast.Add):
+            return lv + rv
+        if isinstance(node.op, ast.Sub):
+            return lv - rv
+        if isinstance(node.op, ast.Mult):
+            return lv * rv
+        if isinstance(node.op, ast.Div):
+            return lv / rv
+        if isinstance(node.op, ast.Pow) and rv.denominator == 1 and abs(rv) <= 20000:
+            return lv ** int(rv)
+        raise ValueError("inexact")
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "comb" and len(node.args) == 2:
+        n_v, k_v = _exact_eval(node.args[0]), _exact_eval(node.args[1])
+        if n_v.denominator == 1 and k_v.denominator == 1:
+            return Fraction(math.comb(int(n_v), int(k_v)))
+    raise ValueError("inexact")
+
+
 def _collect_free_names(node: ast.AST) -> Set[str]:
     names: Set[str] = set()
-    known = {"pi", "e", "inf", "i"} | set(_ALLOWED_FUNCS.keys())
+    known = {"pi", "e", "inf", "i", "comb"} | set(_ALLOWED_FUNCS.keys())
     for sub in ast.walk(node):
         if isinstance(sub, ast.Name) and sub.id not in known:
             names.add(sub.id)
@@ -377,8 +414,8 @@ def _collect_free_names(node: ast.AST) -> Set[str]:
 
 def _ast_expr_equal(a: str, b: str) -> bool:
     if "=" in a or "<" in a or ">" in a or "=" in b or "<" in b or ">" in b:
-        pa_eq = re.fullmatch(r"[A-Za-z]=([^=<>]+)", _norm_math(a))
-        pb_eq = re.fullmatch(r"[A-Za-z]=([^=<>]+)", _norm_math(b))
+        pa_eq = re.fullmatch(r"[^=<>]+=([^=<>]+)", _norm_math(a))
+        pb_eq = re.fullmatch(r"[^=<>]+=([^=<>]+)", _norm_math(b))
         if not (pa_eq or pb_eq):
             return False
     py_a = _latex_to_py(a)
@@ -402,6 +439,12 @@ def _ast_expr_equal(a: str, b: str) -> bool:
     }
 
     if not free_a:
+        # Exact rational path first (fix 30 Nov 2026): large powers and binomials overflow complex floats.
+        try:
+            xa, xb = _exact_eval(tree_a), _exact_eval(tree_b)
+            return xa == xb
+        except Exception:
+            pass
         try:
             va = _eval_ast_node(tree_a, base_env)
             vb = _eval_ast_node(tree_b, base_env)

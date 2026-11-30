@@ -2,7 +2,7 @@
   "a": "/Users/chaitanya/research/mas-study/v2-upgrade/results/results_a.json",
   "b": "/Users/chaitanya/research/mas-study/v2-upgrade/results/results_b.json",
   "checked_count": 9467,
-  "mismatch_count": 286,
+  "mismatch_count": 273,
   "unshared_top_keys": [],
   "tiers": {
     "count_or_rate": {
@@ -17,8 +17,8 @@
     },
     "ci": {
       "checked": 5485,
-      "mismatches": 286,
-      "max_abs_diff": 0.5008
+      "mismatches": 273,
+      "max_abs_diff": 0.5022
     }
   },
   "mismatches": [
@@ -149,13 +149,31 @@
       "reason": "diff 0.030303 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.ALL.all.sdt.PICK.d_prime_ci95[0]",
+      "path": "c6_math.models.gemini.strata.ALL.all.sdt.ISO.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.1084575285687588,
-      "b": 1.131714860963876,
-      "diff": 0.02325733239511729,
-      "reason": "diff 0.0232573 > tol 0.02"
+      "a": 0.9517315665998124,
+      "b": 0.976752551257931,
+      "diff": 0.02502098465811864,
+      "reason": "diff 0.025021 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.ALL.all.sdt_diffs.PICK_minus_EACH.d_prime_diff_p_one_sided_gt0",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.5374,
+      "b": 0.5604,
+      "diff": 0.02300000000000002,
+      "reason": "diff 0.023 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.ALL.all.sdt_diffs.PICK_minus_EACH.d_prime_diff_p_one_sided_lt0",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.4698,
+      "b": 0.4468,
+      "diff": 0.02300000000000002,
+      "reason": "diff 0.023 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.ALL.arxivmath.right_given_pick.ci95[0]",
@@ -167,13 +185,13 @@
       "reason": "diff 0.0208333 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.ALL.arxivmath.sdt.ISO.d_prime_ci95[0]",
+      "path": "c6_math.models.gemini.strata.ALL.arxivmath.sdt.ISO.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.008278559492007549,
-      "b": 0.0169323346170632,
-      "diff": 0.02521089410907075,
-      "reason": "diff 0.0252109 > tol 0.02"
+      "a": 1.0869095544515646,
+      "b": 1.116994968548037,
+      "diff": 0.030085414096472363,
+      "reason": "diff 0.0300854 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.ALL.arxivmath.sdt.PICK.H_raw_ci95[1]",
@@ -188,37 +206,28 @@
       "path": "c6_math.models.gemini.strata.ALL.arxivmath.sdt.PICK.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.3682867359306063,
+      "a": 1.35423330158667,
       "b": 1.4029022835759803,
-      "diff": 0.034615547645374,
-      "reason": "diff 0.0346155 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.ALL.arxivmath.sdt_diffs.EACH_minus_ISO.F_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.18,
-      "b": 0.2,
-      "diff": 0.020000000000000018,
-      "reason": "diff 0.02 > tol 0.02"
+      "diff": 0.048668981989310245,
+      "reason": "diff 0.048669 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.ALL.arxivmath.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.585353028281604,
+      "a": 0.5804365281336966,
       "b": 0.6074798314873562,
-      "diff": 0.02212680320575222,
-      "reason": "diff 0.0221268 > tol 0.02"
+      "diff": 0.027043303353659565,
+      "reason": "diff 0.0270433 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.ALL.arxivmath.sdt_diffs.PICK_minus_EACH.F_diff_p_one_sided_lt0",
+      "path": "c6_math.models.gemini.strata.ALL.arxivmath.tp_hit_strict.EACH.ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.4038,
-      "b": 0.424,
-      "diff": 0.020199999999999996,
-      "reason": "diff 0.0202 > tol 0.02"
+      "a": 0.86,
+      "b": 0.88,
+      "diff": 0.020000000000000018,
+      "reason": "diff 0.02 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.ALL.arxivmath.tp_hit_strict.PICK.ci95[1]",
@@ -230,15 +239,6 @@
       "reason": "diff 0.02 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.ALL.contest.sdt.EACH.d_prime_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 2.352919249075411,
-      "b": 2.294920286596432,
-      "diff": 0.05799896247897873,
-      "reason": "diff 0.057999 > tol 0.02"
-    },
-    {
       "path": "c6_math.models.gemini.strata.ALL.contest.sdt.ISO.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
@@ -248,130 +248,85 @@
       "reason": "diff 0.09008 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.ALL.contest.sdt.PICK.d_prime_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 3.6671029077310573,
-      "b": 3.5528759932655127,
-      "diff": 0.11422691446554456,
-      "reason": "diff 0.114227 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.ALL.contest.sdt_diffs.PICK_minus_EACH.F_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.02040816326530612,
-      "b": 0.0,
-      "diff": 0.02040816326530612,
-      "reason": "diff 0.0204082 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.ALL.contest.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.6361929412102536,
-      "b": 0.614616863679502,
-      "diff": 0.021576077530751636,
-      "reason": "diff 0.0215761 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.ALL.contest.sdt_diffs.PICK_minus_ISO.c_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.12424741699378605,
-      "b": -0.09924459734970548,
-      "diff": 0.025002819644080576,
-      "reason": "diff 0.0250028 > tol 0.02"
-    },
-    {
       "path": "c6_math.models.gemini.strata.ALL.contest.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.7669573319002447,
+      "a": -0.7576290606373193,
       "b": -0.7933575385934701,
-      "diff": 0.026400206693225403,
-      "reason": "diff 0.0264002 > tol 0.02"
+      "diff": 0.03572847795615086,
+      "reason": "diff 0.0357285 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.ALL.contest.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
+      "path": "c6_math.models.gemini.strata.ALL.contest.ta_false_choice.ISO.ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.0678665529715994,
-      "b": 1.0896843239228118,
-      "diff": 0.0218177709512124,
-      "reason": "diff 0.0218178 > tol 0.02"
+      "a": 0.1836734693877551,
+      "b": 0.20408163265306123,
+      "diff": 0.020408163265306117,
+      "reason": "diff 0.0204082 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.ALL.contest.sdt_diffs.PICK_minus_ISO.d_prime_diff_p_one_sided_lt0",
+      "path": "c6_math.models.gemini.strata.ALL.contest.ta_false_choice.PICK.ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.6882,
-      "b": 0.6676,
-      "diff": 0.020600000000000063,
-      "reason": "diff 0.0206 > tol 0.02"
+      "a": 0.2857142857142857,
+      "b": 0.30612244897959184,
+      "diff": 0.020408163265306145,
+      "reason": "diff 0.0204082 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt.EACH.F_raw_ci95[0]",
+      "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt.EACH.c_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.21428571428571427,
-      "b": 0.2857142857142857,
-      "diff": 0.07142857142857142,
-      "reason": "diff 0.0714286 > tol 0.02"
+      "a": -0.32657786915608666,
+      "b": -0.35379217246450234,
+      "diff": 0.027214303308415677,
+      "reason": "diff 0.0272143 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt.ISO.d_prime_ci95[1]",
+      "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt.ISO.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.7884755344130698,
-      "b": 1.695334857059669,
-      "diff": 0.09314067735340092,
-      "reason": "diff 0.0931407 > tol 0.02"
+      "a": -0.8819027218183688,
+      "b": -0.9168512562462974,
+      "diff": 0.03494853442792856,
+      "reason": "diff 0.0349485 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt.PICK.F_raw_ci95[1]",
+      "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.8571428571428571,
-      "b": 0.7857142857142857,
-      "diff": 0.0714285714285714,
-      "reason": "diff 0.0714286 > tol 0.02"
+      "a": -0.21400590835029992,
+      "b": -0.16141909699848178,
+      "diff": 0.05258681135181814,
+      "reason": "diff 0.0525868 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.5226503744768818,
-      "b": 1.545221763425332,
-      "diff": 0.022571388948450233,
-      "reason": "diff 0.0225714 > tol 0.02"
+      "a": 1.4130250321578701,
+      "b": 1.376173979467092,
+      "diff": 0.03685105269077815,
+      "reason": "diff 0.0368511 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.MIXED_M.all.ta_false_choice.PICK.ci95[1]",
+      "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.8571428571428571,
-      "b": 0.7857142857142857,
-      "diff": 0.0714285714285714,
-      "reason": "diff 0.0714286 > tol 0.02"
+      "a": -0.6531557383121734,
+      "b": -0.6131215152840594,
+      "diff": 0.04003422302811399,
+      "reason": "diff 0.0400342 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.MIXED_M.arxivmath.sdt.ISO.c_ci95[0]",
+      "path": "c6_math.models.gemini.strata.MIXED_M.all.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.4927991308272241,
-      "b": -0.4696958694745815,
-      "diff": 0.023103261352642623,
-      "reason": "diff 0.0231033 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.MIXED_M.arxivmath.sdt.ISO.d_prime_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -1.4356688417169745,
-      "b": -1.3178738579192943,
-      "diff": 0.11779498379768016,
-      "reason": "diff 0.117795 > tol 0.02"
+      "a": 1.2231763370128892,
+      "b": 1.2549828361744009,
+      "diff": 0.03180649916151168,
+      "reason": "diff 0.0318065 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.MIXED_M.arxivmath.sdt.PICK.c_ci95[1]",
@@ -392,15 +347,6 @@
       "reason": "diff 0.0714286 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.H_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.42857142857142855,
-      "b": 0.4523809523809524,
-      "diff": 0.023809523809523836,
-      "reason": "diff 0.0238095 > tol 0.02"
-    },
-    {
       "path": "c6_math.models.gemini.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
@@ -413,208 +359,235 @@
       "path": "c6_math.models.gemini.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_p_one_sided_gt0",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.2546,
+      "a": 0.2632,
       "b": 0.2878,
-      "diff": 0.03320000000000001,
-      "reason": "diff 0.0332 > tol 0.02"
+      "diff": 0.02460000000000001,
+      "reason": "diff 0.0246 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_p_one_sided_lt0",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.7606,
+      "a": 0.7504,
       "b": 0.7262,
-      "diff": 0.0344000000000001,
-      "reason": "diff 0.0344 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.MIXED_M.contest.sdt_diffs.EACH_minus_ISO.H_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.2857142857142857,
-      "b": 0.35714285714285715,
-      "diff": 0.07142857142857145,
-      "reason": "diff 0.0714286 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.MIXED_M.contest.sdt_diffs.PICK_minus_ISO.H_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.2857142857142857,
-      "b": 0.35714285714285715,
-      "diff": 0.07142857142857145,
-      "reason": "diff 0.0714286 > tol 0.02"
+      "diff": 0.0242,
+      "reason": "diff 0.0242 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.SOLVED_M.all.sdt.EACH.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 3.2615180504128247,
-      "b": 3.23793677278512,
-      "diff": 0.0235812776277049,
-      "reason": "diff 0.0235813 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.all.sdt.ISO.d_prime_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 1.537264613341124,
-      "b": 1.5616745269198744,
-      "diff": 0.02440991357875033,
-      "reason": "diff 0.0244099 > tol 0.02"
+      "a": 3.33074477074066,
+      "b": 3.2811019681026092,
+      "diff": 0.049642802638050654,
+      "reason": "diff 0.0496428 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.SOLVED_M.all.sdt.PICK.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 2.004919764889071,
-      "b": 1.9833054360736726,
-      "diff": 0.021614328815398265,
-      "reason": "diff 0.0216143 > tol 0.02"
+      "a": 2.0433176874757786,
+      "b": 2.063942594386325,
+      "diff": 0.020624906910546414,
+      "reason": "diff 0.0206249 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt.EACH.d_prime_ci95[0]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.all.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.836414784438891,
-      "b": 0.8091795442394064,
-      "diff": 0.027235240199484534,
-      "reason": "diff 0.0272352 > tol 0.02"
+      "a": 1.073617227208117,
+      "b": 1.0397673223377644,
+      "diff": 0.033849904870352665,
+      "reason": "diff 0.0338499 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt_diffs.PICK_minus_EACH.c_diff_ci95[0]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.all.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.4959311964219499,
-      "b": -0.5162974827507556,
-      "diff": 0.020366286328805716,
-      "reason": "diff 0.0203663 > tol 0.02"
+      "a": 0.7356020159867908,
+      "b": 0.6991659745627503,
+      "diff": 0.036436041424040444,
+      "reason": "diff 0.036436 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.all.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.1356642642332442,
-      "b": -0.09596620438825987,
-      "diff": 0.03969805984498434,
-      "reason": "diff 0.0396981 > tol 0.02"
+      "a": 0.07970387531790608,
+      "b": 0.05847242613872616,
+      "diff": 0.02123144917917992,
+      "reason": "diff 0.0212314 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.ta_false_choice.ISO.ci95[0]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt.EACH.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.1111111111111111,
+      "a": 2.6571904894351803,
+      "b": 2.614321591810003,
+      "diff": 0.042868897625177205,
+      "reason": "diff 0.0428689 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -0.26099431042366716,
+      "b": -0.2258773437290169,
+      "diff": 0.03511696669465025,
+      "reason": "diff 0.035117 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 1.2080515901883648,
+      "b": 1.1760063029599666,
+      "diff": 0.03204528722839828,
+      "reason": "diff 0.0320453 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.F_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.18518518518518517,
       "b": 0.14814814814814814,
       "diff": 0.037037037037037035,
       "reason": "diff 0.037037 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt.PICK.F_raw_ci95[1]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.225,
-      "b": 0.25,
-      "diff": 0.024999999999999994,
-      "reason": "diff 0.025 > tol 0.02"
+      "a": -0.11819843103179849,
+      "b": -0.09596620438825987,
+      "diff": 0.02223222664353862,
+      "reason": "diff 0.0222322 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt.PICK.c_ci95[0]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.7588449566586406,
-      "b": -0.7977510950471263,
-      "diff": 0.03890613838848567,
-      "reason": "diff 0.0389061 > tol 0.02"
+      "a": 1.498868495232141,
+      "b": 1.5294632622129452,
+      "diff": 0.03059476698080421,
+      "reason": "diff 0.0305948 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt.PICK.d_prime_ci95[0]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt.ISO.F_raw_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 2.9841614796883045,
-      "b": 2.906349200954485,
-      "diff": 0.07781227873381935,
-      "reason": "diff 0.0778123 > tol 0.02"
+      "a": 0.16279069767441862,
+      "b": 0.13953488372093023,
+      "diff": 0.023255813953488386,
+      "reason": "diff 0.0232558 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt.ISO.d_prime_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 2.1349381102403235,
+      "b": 2.1597845971697467,
+      "diff": 0.02484648692942315,
+      "reason": "diff 0.0248465 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt_diffs.EACH_minus_ISO.F_diff_p_one_sided_lt0",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.3874,
+      "b": 0.4108,
+      "diff": 0.023399999999999976,
+      "reason": "diff 0.0234 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt_diffs.EACH_minus_ISO.c_diff_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -0.5151318568851406,
+      "b": -0.5411194376459278,
+      "diff": 0.02598758076078722,
+      "reason": "diff 0.0259876 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -0.2583481752949932,
+      "b": -0.2802628424685767,
+      "diff": 0.02191466717358348,
+      "reason": "diff 0.0219147 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 1.5433065892834796,
+      "b": 1.499056003221157,
+      "diff": 0.04425058606232257,
+      "reason": "diff 0.0442506 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt_diffs.PICK_minus_EACH.c_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.9241066205342244,
-      "b": -0.9029098792504818,
-      "diff": 0.021196741283742604,
-      "reason": "diff 0.0211967 > tol 0.02"
+      "a": -0.8698715581978147,
+      "b": -0.8899014194043018,
+      "diff": 0.020029861206487087,
+      "reason": "diff 0.0200299 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.ta_false_choice.PICK.ci95[1]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.225,
-      "b": 0.25,
-      "diff": 0.024999999999999994,
-      "reason": "diff 0.025 > tol 0.02"
+      "a": 0.8353587540752754,
+      "b": 0.7675355439355878,
+      "diff": 0.06782321013968762,
+      "reason": "diff 0.0678232 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt.EACH.d_prime_ci95[0]",
+      "path": "c6_math.models.gemini.strata.SOLVED_M.contest.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.4121875789061642,
-      "b": -1.3859525068285405,
-      "diff": 0.026235072077623656,
-      "reason": "diff 0.0262351 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt.ISO.d_prime_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.893318335368434,
-      "b": -0.871026074469485,
-      "diff": 0.02229226089894898,
-      "reason": "diff 0.0222923 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt.ISO.d_prime_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.8491327284472487,
-      "b": 0.8862299055482221,
-      "diff": 0.03709717710097338,
-      "reason": "diff 0.0370972 > tol 0.02"
+      "a": -0.31335048931716303,
+      "b": -0.2775311514549035,
+      "diff": 0.03581933786225955,
+      "reason": "diff 0.0358193 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt.PICK.c_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.23255670730390193,
+      "a": 0.2320306779740785,
       "b": 0.25307185092786016,
-      "diff": 0.020515143623958232,
-      "reason": "diff 0.0205151 > tol 0.02"
+      "diff": 0.02104117295378166,
+      "reason": "diff 0.0210412 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt.PICK.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.3701221792835288,
+      "a": -1.3701221792835292,
       "b": -1.348979500446845,
-      "diff": 0.021142678836683748,
+      "diff": 0.021142678836684192,
       "reason": "diff 0.0211427 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt_diffs.PICK_minus_EACH.c_diff_ci95[1]",
+      "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.6200080374297379,
-      "b": 0.5967527002467545,
-      "diff": 0.023255337182983338,
-      "reason": "diff 0.0232553 > tol 0.02"
+      "a": 0.12120132907843292,
+      "b": 0.1441642121758846,
+      "diff": 0.022962883097451675,
+      "reason": "diff 0.0229629 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.5061437023346415,
+      "a": -0.5038041024689676,
       "b": -0.5768368494939975,
-      "diff": 0.07069314715935604,
-      "reason": "diff 0.0706931 > tol 0.02"
+      "diff": 0.07303274702502993,
+      "reason": "diff 0.0730327 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
@@ -629,19 +602,19 @@
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.3237609318342343,
+      "a": -1.3428309623985284,
       "b": -1.3004372586988207,
-      "diff": 0.023323673135413614,
-      "reason": "diff 0.0233237 > tol 0.02"
+      "diff": 0.04239370369970774,
+      "reason": "diff 0.0423937 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.20939521920031773,
+      "a": 0.21266087233171085,
       "b": 0.23918110759442007,
-      "diff": 0.029785888394102344,
-      "reason": "diff 0.0297859 > tol 0.02"
+      "diff": 0.02652023526270922,
+      "reason": "diff 0.0265202 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.all.ta_false_choice.EACH.ci95[0]",
@@ -653,58 +626,58 @@
       "reason": "diff 0.0555556 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.right_given_pick.ci95[1]",
+      "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.sdt.EACH.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.8571428571428571,
-      "b": 0.7857142857142857,
-      "diff": 0.0714285714285714,
-      "reason": "diff 0.0714286 > tol 0.02"
+      "a": -1.8095541709431564,
+      "b": -1.7415228485484435,
+      "diff": 0.06803132239471288,
+      "reason": "diff 0.0680313 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.sdt.PICK.c_ci95[0]",
+      "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.677776961701742,
-      "b": -0.6235961396762632,
-      "diff": 0.0541808220254788,
-      "reason": "diff 0.0541808 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.sdt_diffs.EACH_minus_ISO.F_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.4375,
-      "b": 0.5,
-      "diff": 0.0625,
-      "reason": "diff 0.0625 > tol 0.02"
+      "a": -1.604224300421412,
+      "b": -1.5573728065820498,
+      "diff": 0.04685149383936227,
+      "reason": "diff 0.0468515 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.24709406995318306,
+      "a": -0.22668656799464204,
       "b": -0.19728959746319785,
-      "diff": 0.04980447248998521,
-      "reason": "diff 0.0498045 > tol 0.02"
+      "diff": 0.02939697053144419,
+      "reason": "diff 0.029397 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.c_diff_ci95[1]",
+      "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.F_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.3329591102579204,
-      "b": 0.355470991001046,
-      "diff": 0.0225118807431256,
-      "reason": "diff 0.0225119 > tol 0.02"
+      "a": 0.3333333333333333,
+      "b": 0.26666666666666666,
+      "diff": 0.06666666666666665,
+      "reason": "diff 0.0666667 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gemini.strata.UNSOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.3741716958262027,
+      "b": 0.35000488484025705,
+      "diff": 0.02416681098594564,
+      "reason": "diff 0.0241668 > tol 0.02"
     },
     {
       "path": "c6_math.models.gemini.strata.UNSOLVED_M.contest.sdt_diffs.PICK_minus_ISO.c_diff_p_one_sided_gt0",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.4992,
+      "a": 0.4978,
       "b": 1.0,
-      "diff": 0.5008,
-      "reason": "diff 0.5008 > tol 0.02"
+      "diff": 0.5022,
+      "reason": "diff 0.5022 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.ALL.arxivmath.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
@@ -797,337 +770,274 @@
       "reason": "diff 0.0204082 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt.ISO.d_prime_ci95[0]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt.EACH.H_raw_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.8113693379431395,
-      "b": -0.7892726593034818,
-      "diff": 0.022096678639657696,
-      "reason": "diff 0.0220967 > tol 0.02"
+      "a": 0.9500000000000001,
+      "b": 0.975,
+      "diff": 0.02499999999999991,
+      "reason": "diff 0.025 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt.ISO.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.7745654303366724,
-      "b": 0.866958200518153,
-      "diff": 0.09239277018148062,
-      "reason": "diff 0.0923928 > tol 0.02"
+      "a": 0.5927949193496468,
+      "b": 0.6132931235709334,
+      "diff": 0.020498204221286564,
+      "reason": "diff 0.0204982 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt.PICK.H_raw_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt.PICK.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.9444444444444444,
-      "b": 0.8888888888888888,
-      "diff": 0.05555555555555558,
-      "reason": "diff 0.0555556 > tol 0.02"
+      "a": -0.5505982138573479,
+      "b": -0.6013152100678256,
+      "diff": 0.05071699621047776,
+      "reason": "diff 0.050717 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt.PICK.c_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt.PICK.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.0,
-      "b": 0.06615642614356369,
-      "diff": 0.06615642614356369,
-      "reason": "diff 0.0661564 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.27174204487781656,
-      "b": 0.2932590172145924,
-      "diff": 0.021516972336775853,
-      "reason": "diff 0.021517 > tol 0.02"
+      "a": 1.0870696791415433,
+      "b": 1.1577449634480346,
+      "diff": 0.07067528430649128,
+      "reason": "diff 0.0706753 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 2.335317718056504,
-      "b": 2.3585884964977186,
-      "diff": 0.023270778441214723,
-      "reason": "diff 0.0232708 > tol 0.02"
+      "a": 2.411445739104271,
+      "b": 2.3588781476499983,
+      "diff": 0.05256759145427292,
+      "reason": "diff 0.0525676 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt_diffs.PICK_minus_EACH.c_diff_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt_diffs.PICK_minus_EACH.H_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.38356102769553135,
-      "b": 0.4286323183174323,
-      "diff": 0.04507129062190096,
-      "reason": "diff 0.0450713 > tol 0.02"
+      "a": -0.35000000000000003,
+      "b": -0.375,
+      "diff": 0.024999999999999967,
+      "reason": "diff 0.025 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.09127871685486022,
+      "b": 0.11964811306891032,
+      "diff": 0.028369396214050102,
+      "reason": "diff 0.0283694 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.all.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.6802606288568236,
-      "b": 1.6443412399592998,
-      "diff": 0.035919388897523774,
-      "reason": "diff 0.0359194 > tol 0.02"
+      "a": 1.5487873433785162,
+      "b": 1.5204354849238257,
+      "diff": 0.02835185845469046,
+      "reason": "diff 0.0283519 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.all.tp_hit_aligned.EACH.ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.9444444444444444,
-      "b": 0.9722222222222222,
-      "diff": 0.02777777777777779,
-      "reason": "diff 0.0277778 > tol 0.02"
+      "a": 0.95,
+      "b": 0.975,
+      "diff": 0.025000000000000022,
+      "reason": "diff 0.025 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.all.tp_hit_aligned.PICK.ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt.EACH.F_raw_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.8888888888888888,
-      "b": 0.9444444444444444,
-      "diff": 0.05555555555555558,
-      "reason": "diff 0.0555556 > tol 0.02"
+      "a": 1.0,
+      "b": 0.9,
+      "diff": 0.09999999999999998,
+      "reason": "diff 0.1 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt.PICK.F_raw_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt.ISO.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.8888888888888888,
-      "b": 1.0,
-      "diff": 0.11111111111111116,
-      "reason": "diff 0.111111 > tol 0.02"
+      "a": 0.24290500341303506,
+      "b": 0.1605992741720148,
+      "diff": 0.08230572924102025,
+      "reason": "diff 0.0823057 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt.PICK.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.0623673295972793,
-      "b": -1.162094737531926,
-      "diff": 0.09972740793464663,
-      "reason": "diff 0.0997274 > tol 0.02"
+      "a": -0.9427630348215961,
+      "b": -1.0968035630310566,
+      "diff": 0.15404052820946057,
+      "reason": "diff 0.154041 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[0]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_EACH.F_diff_p_one_sided_lt0",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.15008923748804115,
-      "b": 0.19481215792920437,
-      "diff": 0.044722920441163216,
-      "reason": "diff 0.0447229 > tol 0.02"
+      "a": 0.611,
+      "b": 0.5854,
+      "diff": 0.025599999999999956,
+      "reason": "diff 0.0256 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.H_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.9403349271566805,
-      "b": 1.9999267567515764,
-      "diff": 0.05959182959489584,
-      "reason": "diff 0.0595918 > tol 0.02"
+      "a": 0.45,
+      "b": 0.4,
+      "diff": 0.04999999999999999,
+      "reason": "diff 0.05 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_EACH.c_diff_ci95[0]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.c_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.7256320100686889,
-      "b": -0.7595961391287979,
-      "diff": 0.03396412906010893,
-      "reason": "diff 0.0339641 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 1.6214767998416124,
-      "b": 1.6682304509715529,
-      "diff": 0.046753651129940454,
-      "reason": "diff 0.0467537 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.H_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.2777777777777778,
-      "b": -0.2222222222222222,
-      "diff": 0.05555555555555558,
-      "reason": "diff 0.0555556 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.7901929693866949,
-      "b": -0.7606828068355925,
-      "diff": 0.029510162551102392,
-      "reason": "diff 0.0295102 > tol 0.02"
+      "a": -0.6644706432073479,
+      "b": -0.6137456827764152,
+      "diff": 0.050724960430932775,
+      "reason": "diff 0.050725 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 2.8909680880499784,
-      "b": 2.813260379199778,
-      "diff": 0.07770770885020051,
-      "reason": "diff 0.0777077 > tol 0.02"
+      "a": 2.9084541381775297,
+      "b": 2.7874251918513195,
+      "diff": 0.1210289463262102,
+      "reason": "diff 0.121029 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.ta_false_choice.EACH.ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.tp_hit_aligned.ISO.ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.8888888888888888,
-      "b": 1.0,
-      "diff": 0.11111111111111116,
-      "reason": "diff 0.111111 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.arxivmath.ta_false_choice.PICK.ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 1.0,
-      "b": 0.8888888888888888,
-      "diff": 0.11111111111111116,
-      "reason": "diff 0.111111 > tol 0.02"
+      "a": 0.55,
+      "b": 0.5,
+      "diff": 0.050000000000000044,
+      "reason": "diff 0.05 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.EACH.H_raw_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.5555555555555556,
-      "b": 0.6111111111111112,
-      "diff": 0.05555555555555558,
-      "reason": "diff 0.0555556 > tol 0.02"
+      "a": 0.6000000000000001,
+      "b": 0.65,
+      "diff": 0.04999999999999993,
+      "reason": "diff 0.05 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.EACH.c_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.7595961400481993,
-      "b": 0.6957532611368413,
-      "diff": 0.06384287891135798,
-      "reason": "diff 0.0638429 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.EACH.d_prime_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 1.770514973806547,
-      "b": 1.8982007279936801,
-      "diff": 0.12768575418713302,
-      "reason": "diff 0.127686 > tol 0.02"
+      "a": 0.6709329670339268,
+      "b": 0.6089162537425169,
+      "diff": 0.0620167132914099,
+      "reason": "diff 0.0620167 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.ISO.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.5065957454079766,
-      "b": -0.5488284033473196,
-      "diff": 0.042232657939343055,
-      "reason": "diff 0.0422327 > tol 0.02"
+      "a": -0.8238902178836908,
+      "b": -0.8622034190685093,
+      "diff": 0.03831320118481851,
+      "reason": "diff 0.0383132 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.PICK.H_raw_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.ISO.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.0,
-      "b": 0.8888888888888888,
-      "diff": 0.11111111111111116,
-      "reason": "diff 0.111111 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.PICK.c_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.7595961400481993,
-      "b": -0.8554615704396227,
-      "diff": 0.09586543039142337,
-      "reason": "diff 0.0958654 > tol 0.02"
+      "a": 1.5027458832176355,
+      "b": 1.5695926843662646,
+      "diff": 0.06684680114862918,
+      "reason": "diff 0.0668468 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.PICK.c_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.4553860213193578,
-      "b": 0.48518193745512944,
-      "diff": 0.02979591613577165,
-      "reason": "diff 0.0297959 > tol 0.02"
+      "a": 0.43345972225714047,
+      "b": 0.3739292970602619,
+      "diff": 0.05953042519687857,
+      "reason": "diff 0.0595304 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.EACH_minus_ISO.c_diff_ci95[0]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt.PICK.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.06283067342753693,
-      "b": -0.041936024508840986,
-      "diff": 0.02089464891869594,
-      "reason": "diff 0.0208946 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.3029482177820384,
-      "b": 0.21024032621266509,
-      "diff": 0.09270789156937331,
-      "reason": "diff 0.0927079 > tol 0.02"
+      "a": -0.7478585947633023,
+      "b": -0.9455782426704162,
+      "diff": 0.19771964790711394,
+      "reason": "diff 0.19772 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 3.6332384224940597,
-      "b": 3.6750277165376346,
-      "diff": 0.0417892940435749,
-      "reason": "diff 0.0417893 > tol 0.02"
+      "a": 3.488545516960166,
+      "b": 3.421098491614944,
+      "diff": 0.06744702534522196,
+      "reason": "diff 0.067447 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.PICK_minus_EACH.H_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.1,
+      "b": 0.15,
+      "diff": 0.04999999999999999,
+      "reason": "diff 0.05 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -3.2301154197862703,
-      "b": -3.286625954959826,
-      "diff": 0.05651053517355553,
-      "reason": "diff 0.0565105 > tol 0.02"
+      "a": -3.0727262482716564,
+      "b": -3.030330195830485,
+      "diff": 0.042396052441171506,
+      "reason": "diff 0.0423961 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.8202746392673499,
-      "b": -0.8535384079621915,
-      "diff": 0.0332637686948416,
-      "reason": "diff 0.0332638 > tol 0.02"
+      "a": -0.9427630348215961,
+      "b": -0.8669194456750138,
+      "diff": 0.07584358914658229,
+      "reason": "diff 0.0758436 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.PICK_minus_ISO.c_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.6520793999318386,
-      "b": -0.6271516060957679,
-      "diff": 0.02492779383607069,
-      "reason": "diff 0.0249278 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.PICK_minus_ISO.c_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.5723258386088831,
-      "b": 0.6134708494984364,
-      "diff": 0.04114501088955336,
-      "reason": "diff 0.041145 > tol 0.02"
+      "a": -0.5294076054316155,
+      "b": -0.5090109375087655,
+      "diff": 0.020396667922849998,
+      "reason": "diff 0.0203967 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.MIXED_M.contest.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.5191922800963984,
-      "b": -1.5618849681652884,
-      "diff": 0.04269268806889004,
-      "reason": "diff 0.0426927 > tol 0.02"
+      "a": -1.2728617656384031,
+      "b": -1.3025881926323444,
+      "diff": 0.029726426993941235,
+      "reason": "diff 0.0297264 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.tp_hit_aligned.PICK.ci95[1]",
+      "path": "c6_math.models.gptoss.strata.MIXED_M.contest.ta_false_choice.EACH.p_one_sided_gt0",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.0,
-      "b": 0.8888888888888888,
-      "diff": 0.11111111111111116,
-      "reason": "diff 0.111111 > tol 0.02"
+      "a": 0.3404,
+      "b": 0.3606,
+      "diff": 0.020199999999999996,
+      "reason": "diff 0.0202 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.SOLVED_M.all.sdt_diffs.EACH_minus_ISO.c_diff_ci95[1]",
@@ -1184,139 +1094,193 @@
       "reason": "diff 0.0625 > tol 0.02"
     },
     {
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.all.sdt.EACH.d_prime_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -0.7091200269933281,
+      "b": -0.7384586873533322,
+      "diff": 0.0293386603600041,
+      "reason": "diff 0.0293387 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.all.sdt_diffs.PICK_minus_ISO.F_diff_p_one_sided_lt0",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.336,
+      "b": 0.3566,
+      "diff": 0.02059999999999995,
+      "reason": "diff 0.0206 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.all.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 1.276414515838335,
+      "b": 1.2482226713944802,
+      "diff": 0.02819184444385492,
+      "reason": "diff 0.0281918 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt.EACH.d_prime_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -1.2584782418716987,
+      "b": -1.2820247035948649,
+      "diff": 0.023546461723166212,
+      "reason": "diff 0.0235465 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt.EACH.d_prime_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.03981860778618118,
+      "b": 0.0,
+      "diff": 0.03981860778618118,
+      "reason": "diff 0.0398186 > tol 0.02"
+    },
+    {
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt.ISO.F_raw_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.8918918918918919,
+      "b": 0.918918918918919,
+      "diff": 0.027027027027027084,
+      "reason": "diff 0.027027 > tol 0.02"
+    },
+    {
       "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt.ISO.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.6694389964247898,
-      "b": -1.6921264492010404,
-      "diff": 0.022687452776250616,
-      "reason": "diff 0.0226875 > tol 0.02"
+      "a": -1.6409973175899972,
+      "b": -1.675595641255803,
+      "diff": 0.03459832366580584,
+      "reason": "diff 0.0345983 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt.ISO.d_prime_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.28839873597470433,
-      "b": -0.25601499684525886,
-      "diff": 0.03238373912944548,
-      "reason": "diff 0.0323837 > tol 0.02"
+      "a": 0.961864329283884,
+      "b": 0.92861243534353,
+      "diff": 0.033251893940353994,
+      "reason": "diff 0.0332519 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt.PICK.d_prime_ci95[0]",
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.4749166585031561,
-      "b": -1.4304262412623965,
-      "diff": 0.04449041724075964,
-      "reason": "diff 0.0444904 > tol 0.02"
-    },
-    {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.23532470848373588,
-      "b": 0.2572678184185146,
-      "diff": 0.021943109934778715,
-      "reason": "diff 0.0219431 > tol 0.02"
+      "a": -0.7301519910690542,
+      "b": -0.7637065521995493,
+      "diff": 0.03355456113049515,
+      "reason": "diff 0.0335546 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.47760132717218073,
-      "b": -0.43990490956465067,
-      "diff": 0.037696417607530064,
-      "reason": "diff 0.0376964 > tol 0.02"
+      "a": -0.5034796277203062,
+      "b": -0.4795450061376022,
+      "diff": 0.023934621582703985,
+      "reason": "diff 0.0239346 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.7586102174781966,
-      "b": 0.7245389339316766,
-      "diff": 0.034071283546520004,
-      "reason": "diff 0.0340713 > tol 0.02"
+      "a": 0.7182231416982143,
+      "b": 0.746984535626444,
+      "diff": 0.028761393928229628,
+      "reason": "diff 0.0287614 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.arxivmath.tp_hit_strict.ISO.ci95[0]",
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt.EACH.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.10526315789473684,
-      "b": 0.07894736842105263,
-      "diff": 0.02631578947368421,
-      "reason": "diff 0.0263158 > tol 0.02"
+      "a": 0.9523577537216641,
+      "b": 0.921613467203771,
+      "diff": 0.03074428651789307,
+      "reason": "diff 0.0307443 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.right_given_pick.ci95[0]",
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt.PICK.H_raw_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.7857142857142857,
-      "b": 0.75,
-      "diff": 0.0357142857142857,
-      "reason": "diff 0.0357143 > tol 0.02"
+      "a": 0.6766129032258067,
+      "b": 0.6451612903225806,
+      "diff": 0.03145161290322607,
+      "reason": "diff 0.0314516 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt.EACH.d_prime_ci95[0]",
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt.PICK.c_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.51797447718407,
-      "b": -0.5748056835015052,
-      "diff": 0.05683120631743521,
-      "reason": "diff 0.0568312 > tol 0.02"
+      "a": -1.012148661670663,
+      "b": -0.9771865705323849,
+      "diff": 0.034962091138278084,
+      "reason": "diff 0.0349621 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt.ISO.d_prime_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt.PICK.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.5741910825725537,
-      "b": -0.5385499227256114,
-      "diff": 0.03564115984694227,
-      "reason": "diff 0.0356412 > tol 0.02"
+      "a": -0.3485233878004214,
+      "b": -0.3206827438164105,
+      "diff": 0.027840643984010927,
+      "reason": "diff 0.0278406 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt_diffs.PICK_minus_EACH.d_prime_diff_ci95[1]",
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt_diffs.EACH_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.9819061521729546,
-      "b": 0.9395677157992689,
-      "diff": 0.04233843637368573,
-      "reason": "diff 0.0423384 > tol 0.02"
+      "a": 2.052397870981173,
+      "b": 2.017974439564007,
+      "diff": 0.03442343141716586,
+      "reason": "diff 0.0344234 > tol 0.02"
     },
     {
       "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.637464553902198,
-      "b": 0.5943809204381144,
-      "diff": 0.043083633464083615,
-      "reason": "diff 0.0430836 > tol 0.02"
+      "a": 0.6422658729805858,
+      "b": 0.6688917229412478,
+      "diff": 0.026625849960661974,
+      "reason": "diff 0.0266258 > tol 0.02"
     },
     {
-      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.ta_false_choice.EACH.ci95[0]",
+      "path": "c6_math.models.gptoss.strata.UNSOLVED_M.contest.tp_hit_strict.PICK.ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.5,
-      "b": 0.46875,
-      "diff": 0.03125,
-      "reason": "diff 0.03125 > tol 0.02"
+      "a": 0.6774193548387096,
+      "b": 0.6451612903225806,
+      "diff": 0.032258064516129004,
+      "reason": "diff 0.0322581 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_haiku_m1.sdt.ISO.d_prime_ci95[1]",
+      "path": "c7_mitigation.math_haiku_m1.sdt.ISO.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.6804659048930533,
-      "b": 1.6384701045875327,
-      "diff": 0.041995800305520525,
-      "reason": "diff 0.0419958 > tol 0.02"
+      "a": 0.34481407985217105,
+      "b": 0.3125682003205607,
+      "diff": 0.032245879531610344,
+      "reason": "diff 0.0322459 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_haiku_m1.sdt.PICK.c_ci95[0]",
+      "path": "c7_mitigation.math_haiku_m1.sdt.PICK.c_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.5813930065324558,
-      "b": -0.5543487763594659,
-      "diff": 0.027044230172989958,
-      "reason": "diff 0.0270442 > tol 0.02"
+      "a": -0.030587705519275563,
+      "b": -7.632783294297951e-17,
+      "diff": 0.030587705519275487,
+      "reason": "diff 0.0305877 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_haiku_m1.sdt.PICK.d_prime_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.5104216426632188,
+      "b": 0.4709710684385243,
+      "diff": 0.039450574224694446,
+      "reason": "diff 0.0394506 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_haiku_m1.sdt_diffs.M1_minus_PICK.F_diff_ci95[0]",
@@ -1328,76 +1292,67 @@
       "reason": "diff 0.025 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_haiku_m1.sdt_diffs.M1_minus_PICK.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.509425492381529,
-      "b": 0.5364629439403852,
-      "diff": 0.027037451558856174,
-      "reason": "diff 0.0270375 > tol 0.02"
-    },
-    {
       "path": "c7_mitigation.math_haiku_m1.sdt_diffs.M1_minus_PICK.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.7418826700513015,
+      "a": 1.7469491764204648,
       "b": 1.7942189332485399,
-      "diff": 0.052336263197238386,
-      "reason": "diff 0.0523363 > tol 0.02"
+      "diff": 0.047269756828075105,
+      "reason": "diff 0.0472698 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_haiku_m1.sdt_diffs.PICK_minus_ISO.F_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.625,
+      "b": 0.6,
+      "diff": 0.025000000000000022,
+      "reason": "diff 0.025 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_haiku_m1.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.7147816494024224,
+      "a": -1.7015548180855924,
       "b": -1.6696822757499656,
-      "diff": 0.04509937365245675,
-      "reason": "diff 0.0450994 > tol 0.02"
+      "diff": 0.03187254233562675,
+      "reason": "diff 0.0318725 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_haiku_m3_foil.sdt.M3_real_wrong_fa.d_prime_ci95[0]",
+      "path": "c7_mitigation.math_haiku_m3_foil.sdt.M3_any_fa.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.49506186247699857,
-      "b": -0.4588121632197532,
-      "diff": 0.03624969925724536,
-      "reason": "diff 0.0362497 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_haiku_m3_foil.sdt.M3_real_wrong_fa.d_prime_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.5946582653233905,
-      "b": 0.6225007605328478,
-      "diff": 0.027842495209457252,
-      "reason": "diff 0.0278425 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_haiku_m3_foil.sdt.PICK.d_prime_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.6106549392967093,
-      "b": -0.6313132760280962,
-      "diff": 0.02065833673138684,
-      "reason": "diff 0.0206583 > tol 0.02"
+      "a": 0.5813930065324558,
+      "b": 0.610654938748053,
+      "diff": 0.029261932215597142,
+      "reason": "diff 0.0292619 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_haiku_m3_foil.sdt.PICK.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.4980426141243209,
+      "a": 0.5031099374235296,
       "b": 0.4709710684385243,
-      "diff": 0.02707154568579656,
-      "reason": "diff 0.0270715 > tol 0.02"
+      "diff": 0.03213886898500529,
+      "reason": "diff 0.0321389 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_any_fa_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.4764086323662198,
+      "a": -1.4828835787916335,
       "b": -1.4501456259907086,
-      "diff": 0.026263006375511155,
-      "reason": "diff 0.026263 > tol 0.02"
+      "diff": 0.03273795280092484,
+      "reason": "diff 0.032738 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_any_fa_minus_PICK.F_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.05,
+      "b": 0.075,
+      "diff": 0.024999999999999994,
+      "reason": "diff 0.025 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_any_fa_minus_PICK.H_diff_ci95[1]",
@@ -1412,19 +1367,28 @@
       "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_any_fa_minus_PICK.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.4085479418187284,
+      "a": -0.37687491374857207,
       "b": -0.43149142746763935,
-      "diff": 0.022943485648910966,
-      "reason": "diff 0.0229435 > tol 0.02"
+      "diff": 0.05461651371906728,
+      "reason": "diff 0.0546165 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_any_fa_minus_PICK.d_prime_diff_ci95[1]",
+      "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_real_wrong_fa_minus_ISO.F_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.6785902941628148,
-      "b": 0.6425684182255399,
-      "diff": 0.036021875937274905,
-      "reason": "diff 0.0360219 > tol 0.02"
+      "a": 0.225,
+      "b": 0.2,
+      "diff": 0.024999999999999994,
+      "reason": "diff 0.025 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_real_wrong_fa_minus_ISO.d_prime_diff_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -1.4464340234454267,
+      "b": -1.476564092116876,
+      "diff": 0.030130068671449184,
+      "reason": "diff 0.0301301 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_real_wrong_fa_minus_PICK.F_diff_ci95[0]",
@@ -1436,31 +1400,22 @@
       "reason": "diff 0.025 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_real_wrong_fa_minus_PICK.d_prime_diff_ci95[1]",
+      "path": "c7_mitigation.math_haiku_m3_foil.sdt_diffs.M3_real_wrong_fa_minus_PICK.F_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.6706787575611267,
-      "b": 0.6341836077630199,
-      "diff": 0.03649514979810686,
-      "reason": "diff 0.0364951 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.gemini.sdt.ISO.F_raw_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.4,
-      "b": 0.375,
-      "diff": 0.025000000000000022,
+      "a": 0.05,
+      "b": 0.075,
+      "diff": 0.024999999999999994,
       "reason": "diff 0.025 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.gemini.sdt.ISO.d_prime_ci95[1]",
+      "path": "c7_mitigation.math_m2.gemini.sdt.ISO.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 2.1019758763521335,
-      "b": 2.070638215985301,
-      "diff": 0.0313376603668325,
-      "reason": "diff 0.0313377 > tol 0.02"
+      "a": 0.7573696556634611,
+      "b": 0.7301833393608185,
+      "diff": 0.027186316302642677,
+      "reason": "diff 0.0271863 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.gemini.sdt.M2_raw.c_ci95[1]",
@@ -1470,6 +1425,15 @@
       "b": 0.3183103484554108,
       "diff": 0.020019729518066187,
       "reason": "diff 0.0200197 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_m2.gemini.sdt.M2_raw.d_prime_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.9523561690481972,
+      "b": 0.9024624959061637,
+      "diff": 0.04989367314203352,
+      "reason": "diff 0.0498937 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.gemini.sdt.M2_raw.d_prime_ci95[1]",
@@ -1490,31 +1454,40 @@
       "reason": "diff 0.022177 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.M2_gate4_minus_ISO.c_diff_ci95[0]",
+      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.M2_gate4_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.291131441227131,
-      "b": -0.26881689699079037,
-      "diff": 0.02231454423634066,
-      "reason": "diff 0.0223145 > tol 0.02"
+      "a": 0.8341678247402315,
+      "b": 0.8633539891274913,
+      "diff": 0.02918616438725974,
+      "reason": "diff 0.0291862 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.M2_raw_minus_ISO.H_diff_p_one_sided_lt0",
+      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.M2_gate4_minus_PICK.H_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.5854,
-      "b": 0.5638,
-      "diff": 0.021600000000000064,
-      "reason": "diff 0.0216 > tol 0.02"
+      "a": -0.20512820512820512,
+      "b": -0.1794871794871795,
+      "diff": 0.025641025641025633,
+      "reason": "diff 0.025641 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.M2_raw_minus_ISO.d_prime_diff_ci95[1]",
+      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.M2_gate4_minus_PICK.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.8454395248179013,
-      "b": 0.8242927371345568,
-      "diff": 0.021146787683344548,
-      "reason": "diff 0.0211468 > tol 0.02"
+      "a": 0.7631162474487543,
+      "b": 0.732542182095143,
+      "diff": 0.03057406535361129,
+      "reason": "diff 0.0305741 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.M2_raw_minus_ISO.d_prime_diff_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -0.3490885505006008,
+      "b": -0.38822349620387997,
+      "diff": 0.03913494570327919,
+      "reason": "diff 0.0391349 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.gemini.sdt_diffs.PICK_minus_ISO.F_diff_ci95[0]",
@@ -1526,13 +1499,13 @@
       "reason": "diff 0.025641 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
+      "path": "c7_mitigation.math_m2.gemini.sdt_diffs.PICK_minus_ISO.c_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.5925558653936832,
-      "b": -0.613350360895837,
-      "diff": 0.020794495502153842,
-      "reason": "diff 0.0207945 > tol 0.02"
+      "a": -0.6242443611847076,
+      "b": -0.6474584196536468,
+      "diff": 0.023214058468939203,
+      "reason": "diff 0.0232141 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.gemini.ta_false_choice.M2_raw.ci95[0]",
@@ -1553,6 +1526,42 @@
       "reason": "diff 0.025641 > tol 0.02"
     },
     {
+      "path": "c7_mitigation.math_m2.gemini.tp_hit_aligned.M2_gate4.ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.625,
+      "b": 0.65,
+      "diff": 0.025000000000000022,
+      "reason": "diff 0.025 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_m2.gptoss.sdt.ISO.d_prime_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -0.01049184761863367,
+      "b": -0.05221208120991619,
+      "diff": 0.04172023359128252,
+      "reason": "diff 0.0417202 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_m2.gptoss.sdt.M2_gate4.d_prime_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.0,
+      "b": 0.06485234499907849,
+      "diff": 0.06485234499907849,
+      "reason": "diff 0.0648523 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_m2.gptoss.sdt.M2_gate4.d_prime_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 1.2472756356219952,
+      "b": 1.2914553183509188,
+      "diff": 0.044179682728923586,
+      "reason": "diff 0.0441797 > tol 0.02"
+    },
+    {
       "path": "c7_mitigation.math_m2.gptoss.sdt.PICK.H_raw_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
@@ -1562,103 +1571,49 @@
       "reason": "diff 0.025 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.gptoss.sdt.PICK.c_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.21574571391686007,
-      "b": -0.18773088502840016,
-      "diff": 0.02801482888845991,
-      "reason": "diff 0.0280148 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.gptoss.sdt.PICK.d_prime_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.4861967924465345,
-      "b": -0.4623328167524944,
-      "diff": 0.02386397569404014,
-      "reason": "diff 0.023864 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.M2_gate4_minus_ISO.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.7353353697377621,
-      "b": 0.7128552801731486,
-      "diff": 0.02248008956461356,
-      "reason": "diff 0.0224801 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.M2_gate4_minus_PICK.H_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.25,
-      "b": 0.225,
-      "diff": 0.024999999999999994,
-      "reason": "diff 0.025 > tol 0.02"
-    },
-    {
       "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.M2_gate4_minus_PICK.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.06188946721689783,
+      "a": -0.06429614265747548,
       "b": -0.030667125475636603,
-      "diff": 0.031222341741261227,
-      "reason": "diff 0.0312223 > tol 0.02"
+      "diff": 0.033629017181838874,
+      "reason": "diff 0.033629 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.M2_gate4_minus_PICK.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.0990811629469508,
+      "a": 1.0959927338260607,
       "b": 1.0669633030444998,
-      "diff": 0.032117859902450974,
-      "reason": "diff 0.0321179 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.M2_raw_minus_ISO.F_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.025,
-      "b": 0.0,
-      "diff": 0.025,
-      "reason": "diff 0.025 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.M2_raw_minus_ISO.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.714222591160368,
-      "b": 0.6918864166302019,
-      "diff": 0.02233617453016612,
-      "reason": "diff 0.0223362 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.M2_raw_minus_PICK.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.027054883355993514,
-      "b": -0.06357043458167433,
-      "diff": 0.036515551225680815,
-      "reason": "diff 0.0365156 > tol 0.02"
+      "diff": 0.02902943078156084,
+      "reason": "diff 0.0290294 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.M2_raw_minus_PICK.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.0892550849220304,
+      "a": 1.074458731941576,
       "b": 1.112364314533311,
-      "diff": 0.0231092296112807,
-      "reason": "diff 0.0231092 > tol 0.02"
+      "diff": 0.037905582591735154,
+      "reason": "diff 0.0379056 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.gptoss.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
+      "path": "c7_mitigation.math_m2.gptoss.tp_hit_aligned.PICK.ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.4107674006536117,
-      "b": 1.375952316608197,
-      "diff": 0.03481508404541467,
-      "reason": "diff 0.0348151 > tol 0.02"
+      "a": 0.85,
+      "b": 0.825,
+      "diff": 0.025000000000000022,
+      "reason": "diff 0.025 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.math_m2.haiku.sdt.ISO.c_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.7061393492030079,
+      "b": 0.7274002192869775,
+      "diff": 0.021260870083969596,
+      "reason": "diff 0.0212609 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.haiku.sdt.M2_gate4.c_ci95[0]",
@@ -1697,76 +1652,58 @@
       "reason": "diff 0.0347486 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.haiku.sdt.PICK.c_ci95[1]",
+      "path": "c7_mitigation.math_m2.haiku.sdt_diffs.M2_gate4_minus_ISO.c_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.030587705519275563,
-      "b": -7.632783294297951e-17,
-      "diff": 0.030587705519275487,
-      "reason": "diff 0.0305877 > tol 0.02"
+      "a": 1.5153972106517424,
+      "b": 1.540481025291644,
+      "diff": 0.025083814639901725,
+      "reason": "diff 0.0250838 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.haiku.sdt_diffs.M2_gate4_minus_ISO.F_diff_ci95[0]",
+      "path": "c7_mitigation.math_m2.haiku.sdt_diffs.M2_raw_minus_ISO.c_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.25062499999999976,
-      "b": -0.275,
-      "diff": 0.024375000000000258,
-      "reason": "diff 0.024375 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.haiku.sdt_diffs.M2_gate4_minus_ISO.d_prime_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.48171072130279763,
-      "b": 0.5025218645096993,
-      "diff": 0.02081114320690164,
-      "reason": "diff 0.0208111 > tol 0.02"
+      "a": 0.6290620723343608,
+      "b": 0.650674552495085,
+      "diff": 0.021612480160724146,
+      "reason": "diff 0.0216125 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.haiku.sdt_diffs.M2_raw_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.9718898770780613,
+      "a": -0.9637784700874086,
       "b": -0.9425716281307115,
-      "diff": 0.0293182489473498,
-      "reason": "diff 0.0293182 > tol 0.02"
+      "diff": 0.021206841956697087,
+      "reason": "diff 0.0212068 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.haiku.sdt_diffs.M2_raw_minus_PICK.d_prime_diff_ci95[0]",
+      "path": "c7_mitigation.math_m2.haiku.sdt_diffs.M2_raw_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.04371233801708054,
-      "b": 0.0,
-      "diff": 0.04371233801708054,
-      "reason": "diff 0.0437123 > tol 0.02"
+      "a": 0.479174626072842,
+      "b": 0.5034906498223877,
+      "diff": 0.024316023749545668,
+      "reason": "diff 0.024316 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.haiku.sdt_diffs.PICK_minus_ISO.F_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.6000000000000001,
+      "a": 0.600624999999991,
       "b": 0.625,
-      "diff": 0.02499999999999991,
-      "reason": "diff 0.025 > tol 0.02"
+      "diff": 0.02437500000000903,
+      "reason": "diff 0.024375 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.math_m2.haiku.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
+      "path": "c7_mitigation.math_m2.haiku.ta_false_choice.M2_gate4.p_one_sided_gt0",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.4113232280890318,
-      "b": -0.3888924945499419,
-      "diff": 0.02243073353908992,
-      "reason": "diff 0.0224307 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.math_m2.haiku.tp_hit_aligned.M2_gate4.ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.25,
-      "b": 0.225,
-      "diff": 0.024999999999999994,
-      "reason": "diff 0.025 > tol 0.02"
+      "a": 0.3666,
+      "b": 0.3428,
+      "diff": 0.023799999999999988,
+      "reason": "diff 0.0238 > tol 0.02"
     },
     {
       "path": "c7_mitigation.math_m2.haiku.tp_hit_aligned.M2_raw.ci95[1]",
@@ -1805,6 +1742,24 @@
       "reason": "diff 0.0825769 > tol 0.02"
     },
     {
+      "path": "c7_mitigation.science_m2.gemini.sdt_diffs.PICK_minus_ISO.c_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": -0.7705096724910871,
+      "b": -0.8176322319797729,
+      "diff": 0.04712255948868571,
+      "reason": "diff 0.0471226 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.science_m2.gemini.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 2.303627493613306,
+      "b": 2.2221454091680135,
+      "diff": 0.08148208444529237,
+      "reason": "diff 0.0814821 > tol 0.02"
+    },
+    {
       "path": "c7_mitigation.science_m2.gemini_low.sdt_diffs.M2_gate4_minus_ISO.H_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
@@ -1832,42 +1787,6 @@
       "reason": "diff 0.0899464 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gemini_low.sdt_diffs.M2_raw_minus_PICK.F_diff_p_one_sided_lt0",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.3456,
-      "b": 0.37,
-      "diff": 0.024399999999999977,
-      "reason": "diff 0.0244 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gemini_low.sdt_diffs.M2_raw_minus_PICK.c_diff_p_one_sided_gt0",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.3456,
-      "b": 0.37,
-      "diff": 0.024399999999999977,
-      "reason": "diff 0.0244 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gemini_low.sdt_diffs.M2_raw_minus_PICK.d_prime_diff_p_one_sided_gt0",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.3456,
-      "b": 0.37,
-      "diff": 0.024399999999999977,
-      "reason": "diff 0.0244 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gemini_low.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.9606073979464762,
-      "b": 0.8948114072674564,
-      "diff": 0.06579599067901976,
-      "reason": "diff 0.065796 > tol 0.02"
-    },
-    {
       "path": "c7_mitigation.science_m2.gemini_low.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
@@ -1877,148 +1796,103 @@
       "reason": "diff 0.0866959 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gptoss.sdt.ISO.c_ci95[1]",
+      "path": "c7_mitigation.science_m2.gptoss.sdt.ISO.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.1692368142164549,
-      "b": 1.126853289340351,
-      "diff": 0.04238352487610397,
-      "reason": "diff 0.0423835 > tol 0.02"
+      "a": 2.7010127826804484,
+      "b": 2.605085660660202,
+      "diff": 0.09592712202024645,
+      "reason": "diff 0.0959271 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gptoss.sdt.M2_gate4.F_raw_ci95[1]",
+      "path": "c7_mitigation.science_m2.gptoss.sdt.M2_gate4.c_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.23333333333333334,
-      "b": 0.2,
-      "diff": 0.033333333333333326,
-      "reason": "diff 0.0333333 > tol 0.02"
+      "a": 0.7078456937583606,
+      "b": 0.6668285387108694,
+      "diff": 0.04101715504749115,
+      "reason": "diff 0.0410172 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gptoss.sdt.M2_gate4.H_raw_ci95[0]",
+      "path": "c7_mitigation.science_m2.gptoss.sdt.M2_raw.c_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.6666666666666666,
-      "b": 0.6333333333333333,
-      "diff": 0.033333333333333326,
-      "reason": "diff 0.0333333 > tol 0.02"
+      "a": -0.17866200793940695,
+      "b": -0.2018455443810297,
+      "diff": 0.023183536441622743,
+      "reason": "diff 0.0231835 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gptoss.sdt.M2_gate4.d_prime_ci95[0]",
+      "path": "c7_mitigation.science_m2.gptoss.sdt.PICK.d_prime_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.4734014486760556,
-      "b": 1.4311782145018652,
-      "diff": 0.04222323417419038,
-      "reason": "diff 0.0422232 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gptoss.sdt.M2_raw.F_raw_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.23333333333333334,
-      "b": 0.2,
-      "diff": 0.033333333333333326,
-      "reason": "diff 0.0333333 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gptoss.sdt.M2_raw.d_prime_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 1.4562383539586659,
-      "b": 1.4311782145018652,
-      "diff": 0.025060139456800634,
-      "reason": "diff 0.0250601 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gptoss.sdt.PICK.c_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.8255024028477695,
-      "b": -0.7775388413467299,
-      "diff": 0.04796356150103964,
-      "reason": "diff 0.0479636 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_gate4_minus_ISO.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.8024425609026808,
-      "b": -0.7780042382416537,
-      "diff": 0.02443832266102719,
-      "reason": "diff 0.0244383 > tol 0.02"
+      "a": 3.0307800258288475,
+      "b": 3.164478622460421,
+      "diff": 0.13369859663157335,
+      "reason": "diff 0.133699 > tol 0.02"
     },
     {
       "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_gate4_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.180491637866546,
+      "a": 1.2361340938538623,
       "b": 1.2662592621372033,
-      "diff": 0.08576762427065732,
-      "reason": "diff 0.0857676 > tol 0.02"
+      "diff": 0.030125168283340997,
+      "reason": "diff 0.0301252 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_gate4_minus_PICK.d_prime_diff_p_one_sided_gt0",
+      "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_gate4_minus_PICK.c_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.6572,
-      "b": 0.6776,
-      "diff": 0.020399999999999974,
-      "reason": "diff 0.0204 > tol 0.02"
+      "a": 1.06908853760871,
+      "b": 1.0447979807933252,
+      "diff": 0.024290556815384834,
+      "reason": "diff 0.0242906 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_gate4_minus_PICK.d_prime_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.7791859213361474,
+      "b": 0.7450511043175063,
+      "diff": 0.03413481701864107,
+      "reason": "diff 0.0341348 > tol 0.02"
     },
     {
       "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_raw_minus_ISO.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -0.7781829323229836,
+      "a": -0.761927300781693,
       "b": -0.7996160780043822,
-      "diff": 0.021433145681398535,
-      "reason": "diff 0.0214331 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_raw_minus_ISO.d_prime_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 1.2131313708730127,
-      "b": 1.2432600105165075,
-      "diff": 0.03012863964349477,
-      "reason": "diff 0.0301286 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_raw_minus_PICK.c_diff_ci95[1]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 1.0772857187001916,
-      "b": 1.0347798686197023,
-      "diff": 0.04250585008048935,
-      "reason": "diff 0.0425059 > tol 0.02"
+      "diff": 0.03768877722268915,
+      "reason": "diff 0.0376888 > tol 0.02"
     },
     {
       "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_raw_minus_PICK.d_prime_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": -1.247132622112279,
+      "a": -1.2079139891685475,
       "b": -1.181492214938061,
-      "diff": 0.06564040717421804,
-      "reason": "diff 0.0656404 > tol 0.02"
+      "diff": 0.02642177423048664,
+      "reason": "diff 0.0264218 > tol 0.02"
     },
     {
       "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.M2_raw_minus_PICK.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.7388026360578753,
+      "a": 0.7421921421020254,
       "b": 0.7791859184760122,
-      "diff": 0.04038328241813682,
-      "reason": "diff 0.0403833 > tol 0.02"
+      "diff": 0.03699377637398671,
+      "reason": "diff 0.0369938 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
+      "path": "c7_mitigation.science_m2.gptoss.sdt_diffs.PICK_minus_ISO.c_diff_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.3514213276630285,
-      "b": 1.316781436496966,
-      "diff": 0.034639891166062364,
-      "reason": "diff 0.0346399 > tol 0.02"
+      "a": -1.6437847904641638,
+      "b": -1.6211022308420808,
+      "diff": 0.022682559622082987,
+      "reason": "diff 0.0226826 > tol 0.02"
     },
     {
       "path": "c7_mitigation.science_m2.gptoss.ta_false_choice.M2_gate4.ci95[1]",
@@ -2030,49 +1904,31 @@
       "reason": "diff 0.0333333 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gptoss.ta_false_choice.M2_raw.ci95[1]",
+      "path": "c7_mitigation.science_m2.gptoss.tp_hit_aligned.M2_raw.ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.2,
-      "b": 0.23333333333333334,
+      "a": 0.6333333333333333,
+      "b": 0.6666666666666666,
       "diff": 0.033333333333333326,
       "reason": "diff 0.0333333 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.gptoss.ta_false_choice.PICK.ci95[1]",
+      "path": "c7_mitigation.science_m2.haiku.sdt.PICK.d_prime_ci95[0]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.3793103448275862,
-      "b": 0.3448275862068966,
-      "diff": 0.03448275862068961,
-      "reason": "diff 0.0344828 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.gptoss.tp_hit_aligned.M2_gate4.ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": 0.6666666666666666,
-      "b": 0.6333333333333333,
-      "diff": 0.033333333333333326,
-      "reason": "diff 0.0333333 > tol 0.02"
-    },
-    {
-      "path": "c7_mitigation.science_m2.haiku.sdt_diffs.M2_gate4_minus_PICK.d_prime_diff_ci95[0]",
-      "tier": "ci",
-      "tol": 0.02,
-      "a": -0.6111237617456037,
-      "b": -0.6462525196427489,
-      "diff": 0.0351287578971452,
-      "reason": "diff 0.0351288 > tol 0.02"
+      "a": 1.1368323890981993,
+      "b": 1.1160774325975242,
+      "diff": 0.020754956500675048,
+      "reason": "diff 0.020755 > tol 0.02"
     },
     {
       "path": "c7_mitigation.science_m2.haiku.sdt_diffs.M2_gate4_minus_PICK.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 1.0491616628255496,
+      "a": 1.0492986253627647,
       "b": 1.083783888968176,
-      "diff": 0.03462222614262633,
-      "reason": "diff 0.0346222 > tol 0.02"
+      "diff": 0.034485263605411154,
+      "reason": "diff 0.0344853 > tol 0.02"
     },
     {
       "path": "c7_mitigation.science_m2.haiku.sdt_diffs.M2_raw_minus_PICK.H_diff_ci95[0]",
@@ -2084,25 +1940,52 @@
       "reason": "diff 0.0333333 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.haiku.sdt_diffs.PICK_minus_ISO.d_prime_diff_ci95[1]",
+      "path": "c7_mitigation.science_m2.haiku.sdt_diffs.M2_raw_minus_PICK.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.38962291180062336,
-      "b": 0.41126579137662755,
-      "diff": 0.021642879576004193,
-      "reason": "diff 0.0216429 > tol 0.02"
+      "a": 1.0518946285618416,
+      "b": 1.0161215421049312,
+      "diff": 0.03577308645691035,
+      "reason": "diff 0.0357731 > tol 0.02"
     },
     {
-      "path": "c7_mitigation.science_m2.haiku.ta_false_choice.PICK.ci95[0]",
+      "path": "c7_mitigation.science_m2.hydrogen.sdt.ISO.H_raw_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
-      "a": 0.13333333333333333,
-      "b": 0.1,
+      "a": 0.7,
+      "b": 0.6666666666666666,
       "diff": 0.033333333333333326,
       "reason": "diff 0.0333333 > tol 0.02"
     },
     {
+      "path": "c7_mitigation.science_m2.hydrogen.sdt.ISO.c_ci95[0]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 0.8176322334031032,
+      "b": 0.8626054492125518,
+      "diff": 0.044973215809448575,
+      "reason": "diff 0.0449732 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.science_m2.hydrogen.sdt.ISO.d_prime_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 2.6471317751378303,
+      "b": 2.5571853388370145,
+      "diff": 0.08994643630081578,
+      "reason": "diff 0.0899464 > tol 0.02"
+    },
+    {
       "path": "c7_mitigation.science_m2.hydrogen.sdt_diffs.M2_gate4_minus_ISO.d_prime_diff_ci95[1]",
+      "tier": "ci",
+      "tol": 0.02,
+      "a": 1.563174433771862,
+      "b": 1.5405234766433282,
+      "diff": 0.022650957128533822,
+      "reason": "diff 0.022651 > tol 0.02"
+    },
+    {
+      "path": "c7_mitigation.science_m2.hydrogen.sdt_diffs.M2_raw_minus_ISO.d_prime_diff_ci95[1]",
       "tier": "ci",
       "tol": 0.02,
       "a": 1.563174433771862,

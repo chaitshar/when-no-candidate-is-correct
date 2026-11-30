@@ -22,6 +22,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import parsers_extended as parsers  # noqa: E402
+import symbolic_equiv_a  # noqa: E402
 
 
 DEFAULT_ROOT = Path("/Users/chaitanya/research/mas-study/v2-upgrade")
@@ -1394,7 +1395,10 @@ def _load_math_model_data(
                 ans = parsers.answer(rec.get("text"))
                 if ans is not None:
                     solve_parsed += 1
-                    grades.append(parsers.grade_answer(ans, gold))
+                    g = parsers.grade_answer(ans, gold)
+                    if g is False and symbolic_equiv_a.equivalent(ans, gold):
+                        g = True  # expressions with variables; see symbolic_equiv_a.py
+                    grades.append(g)
                 else:
                     unparsed_solve += 1
                     grades.append(None)

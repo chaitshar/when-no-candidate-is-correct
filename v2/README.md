@@ -1,8 +1,10 @@
 # v2: Lineups Without a Culprit
 
-Data, code and records for the second paper, "Lineups Without a Culprit: AI Judges Lower Their Bar When They See All the Answers Together" by Chaitanya Sharma (`paper/main.pdf`). Release tag: `v2.2`. Earlier tags: `v2.0` (before the explanatory diagrams) and `v2.1` (before the changes made after outside review: new title, Holm-corrected C4 tests, a rerun without the pools that showed a mismatched "Final answer:" line, and the first-study confidence curves).
+Data, code and records for "Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together" by Chaitanya Sharma. Release tag: `v2.5`.
 
-The first study (in the folders one level up, tag `v1.0`) showed that two Claude judges pick a wrong answer more often when they see all candidate answers together (PICK) than when they check each answer alone (ISO). This second study asks why, whether it holds for other judges and for science ideas, and what fixes it.
+**Current manuscript:** `paper_conf/Lineups-Without-a-Culprit-v2.5.pdf`, source `paper_conf/main.tex`, arXiv bundle `paper_conf/arxiv_submission_conf.zip`. Every number in it comes from `paper_conf/results.tex`, `results_extra.tex` (from `results/results_b.json`) and `derived.tex` (from `reanalysis/*.json`, written by `paper_conf/make_derived.py`); figures from `paper_conf/make_figures.py`. The older plain-language manuscript in `paper/` is superseded.
+
+**Changes in v2.5** (after an outside review of v2.4): both analysis programs now have equivalence-aware graders (23 disputed solving attempts checked by hand, all equivalent to the reference), which moves two gpt-oss problems from hard to mixed and three Gemini problems from mixed to easy; all affected numbers were regenerated. The two programs now agree exactly on every count, rate and point estimate; their bootstrap intervals differ only by Monte Carlo error (see `reanalysis/REANALYSIS.md`, addendum). New: `reanalysis/tradeoff.py` (wrong and correct answers returned as a function of the share of target-absent pools). Earlier tags: `v2.0` to `v2.4`.
 
 ## Experiment codes
 
@@ -56,14 +58,21 @@ python3 autoloop/analysis_b.py --root . --c3-root .. --out /tmp/results_check.js
 python3 autoloop/diff_results.py --a results/results_b.json --b /tmp/results_check.json
 ```
 
-The second command should end with `Mismatches: 0`. `analysis_a.py` is the second, separately written program and takes the same kind of arguments (`--help` lists them).
+The second command should end with `Mismatches: 0`. `analysis_a.py` is the second, separately written program:
+
+```
+python3 autoloop/analysis_a.py --root . --v1-root .. --out /tmp/results_a_check.json
+python3 autoloop/diff_results.py --a /tmp/results_a_check.json --b /tmp/results_check.json
+```
+
+This should report 0 mismatches for counts, rates and point estimates. About 270 of 5,485 bootstrap endpoints differ by more than 0.02 because the programs use separate random streams; rerunning `analysis_a.py` with another `--seed` gives a similar number against itself.
 
 ## Limits to keep in mind
 
 - The mechanism checks (C4, C5) and two of the three fixes use one judge, claude-haiku-5-5.
 - The planned main test of C6 is not supported, and both C6 judges miss the planned minimum group size.
 - The science test (C9) uses pools from only 10 papers.
-- Labels were checked by AI agents. No human has audited them.
+- Labels come from automatic grading with two independent equivalence-aware graders plus AI audits; no blind human audit has been done.
 - "Planned" or "preregistered" means fixed in a locally hashed file before the calls, not filed with an outside registry.
 - Some files contain absolute paths from the author's computer. They are kept unchanged because the locked files must keep their fingerprints.
 
