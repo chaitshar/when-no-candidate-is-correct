@@ -11,6 +11,7 @@ or at several random points when they do.
 Added 30 Nov 2026 after the outside review of v2.4; see v2/reanalysis/c6_grading_check.py.
 """
 from fractions import Fraction
+import unicode_math
 import math
 import random
 import re
@@ -132,6 +133,7 @@ def _eval(py: str, env: Dict[str, object]):
 
 
 def equivalent(a: str, b: str, trials: int = 6) -> bool:
+    a, b = unicode_math.normalise(a), unicode_math.normalise(b)  # fix 4 Dec 2026 (v2.5 review 3.1)
     pa, pb = to_python(a), to_python(b)
     if not pa or not pb:
         return False

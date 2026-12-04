@@ -13,9 +13,13 @@ import os
 import random
 import sys
 
-C3_DIR = "/Users/chaitanya/research/mas-study/when-no-candidate-is-correct-chaitshar/exps/c3"
-REPO_DIR = "/Users/chaitanya/research/mas-study/when-no-candidate-is-correct-chaitshar"
-OUT_DIR = "/Users/chaitanya/research/mas-study/v2-upgrade/results"
+_H = os.path.dirname(os.path.abspath(__file__))
+_UP2 = os.path.dirname(os.path.dirname(_H))
+# LINEUPS_V1 overrides; else the public-archive layout (<repo>/v2/scripts) or the author's layout
+REPO_DIR = os.environ.get("LINEUPS_V1") or (_UP2 if os.path.isdir(os.path.join(_UP2, "exps", "c3"))
+                                            else os.path.join(_UP2, "when-no-candidate-is-correct-chaitshar"))
+C3_DIR = os.path.join(REPO_DIR, "exps", "c3")
+OUT_DIR = os.path.join(os.path.dirname(_H), "results")
 
 sys.path.insert(0, os.path.join(REPO_DIR, "harness"))
 import parse  # noqa: E402

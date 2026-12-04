@@ -11,8 +11,25 @@ import os
 import sys
 from pathlib import Path
 
-V2 = Path(__file__).resolve().parents[1]  # the v2/ folder of this archive
-V1 = Path(__file__).resolve().parents[2]  # archive root (first study)
+# Data roots (4 Dec 2026): set LINEUPS_V2 / LINEUPS_V1, or rely on the layouts below.
+# Public archive: <repo>/v2/reanalysis (this file), <repo>/v2 (V2), <repo> (V1, holds exps/c3).
+# Author's machine: mas-study/v3/reanalysis, mas-study/v2-upgrade, mas-study/when-no-candidate-is-correct-chaitshar.
+_HERE = Path(__file__).resolve().parent
+
+
+def _root(env, candidates):
+    if os.environ.get(env):
+        return Path(os.environ[env])
+    for c in candidates:
+        if c.exists():
+            return c
+    raise SystemExit(f"set {env}: none of {[str(c) for c in candidates]} exists")
+
+
+V2 = _root("LINEUPS_V2", [_HERE.parent if (_HERE.parent / "autoloop").exists() else _HERE / "_none",
+                          _HERE.parent.parent / "v2-upgrade"])
+V1 = _root("LINEUPS_V1", [_HERE.parent.parent if (_HERE.parent.parent / "exps" / "c3").exists() else _HERE / "_none",
+                          _HERE.parent.parent / "when-no-candidate-is-correct-chaitshar"])
 
 sys.path.insert(0, str(V2 / "autoloop"))
 sys.path.insert(0, str(V2 / "scripts"))
@@ -20,7 +37,7 @@ import analysis_a as A  # noqa: E402
 import analyze_sdt_and_subgroups as S  # noqa: E402  (imports v1 harness/parse)
 
 
-def _item(pick_ta, pick_tp, rpos, iso_ta, iso_tp, K):
+def _item(pick_ta, pick_tp, rpos, iso_ta, iso_tp, K, ta_cids=None, tp_cids=None):
     """Return an event dict or None if any needed reply is missing/unparsed."""
     if pick_ta is None or pick_tp is None or rpos is None:
         return None
@@ -34,7 +51,17 @@ def _item(pick_ta, pick_tp, rpos, iso_ta, iso_tp, K):
         tp_out = "W"
     iso_right = bool(iso_tp[rpos - 1])
     iso_tp_wrong = [bool(v) for i, v in enumerate(iso_tp, 1) if i != rpos]
+    # 4 Dec 2026 (v2.5 review 3.3): a TP pool reuses wrong candidates of the TA pool, and ISO
+    # has one verdict per candidate, so count each distinct wrong candidate once
+    uniq = {}
+    if ta_cids is not None and tp_cids is not None:
+        for cid, v in zip(ta_cids, iso_ta):
+            uniq[cid] = bool(v)
+        for i, (cid, v) in enumerate(zip(tp_cids, iso_tp), 1):
+            if i != rpos:
+                uniq[cid] = bool(v)
     return {
+        "iso_wrong_unique": list(uniq.values()) if uniq else None,
         "K": K,
         "pick_ta": int(pick_ta),
         "pick_tp": int(pick_tp),
@@ -72,7 +99,8 @@ def c3_cells():
                     return v
 
                 rpos = A.right_pos_1idx(tp)
-                ev = _item(k1, k2, rpos, iso(ta), iso(tp), 3)
+                ev = _item(k1, k2, rpos, iso(ta), iso(tp), 3,
+                           [c["cid"] for c in ta["cands"]], [c["cid"] for c in tp["cands"]])
                 if ev is not None:
                     items[pid] = ev
             out[f"C3 {model.capitalize()} {label} (corr)"] = items
@@ -122,6 +150,8 @@ def c6_cells():
                     [md["iso_map"][c["cid"]] for c in ta["cands"]],
                     [md["iso_map"][c["cid"]] for c in tp["cands"]],
                     len(ta["cands"]),
+                    [c["cid"] for c in ta["cands"]],
+                    [c["cid"] for c in tp["cands"]],
                 )
                 if ev is not None:
                     items[pid] = ev
@@ -159,6 +189,8 @@ def c9_cells():
                 [md["iso_map"][c["cid"]] for c in ta["cands"]],
                 [md["iso_map"][c["cid"]] for c in tp["cands"]],
                 len(ta["cands"]),
+                [c["cid"] for c in ta["cands"]],
+                [c["cid"] for c in tp["cands"]],
             )
             if ev is not None:
                 ev["paper"] = ta.get("doi") or ta.get("row")

@@ -117,6 +117,162 @@ for key, cell in [("hh", "C3 Haiku Hard (corr)"), ("sh", "C3 Sonnet Hard (corr)"
         put(f"{key}_{tag}_dw", s(row["wrong_diff_pick_minus_iso"]))
         put(f"{key}_{tag}_dwci", ci(row["wrong_diff_ci95"]))
 
+
+# --- added 4 Dec 2026 for the v2.5 review ---------------------------------------------
+def rr(x, k=3):
+    return r(x, k)
+
+
+def sci(a, k=3):
+    return ci(a, k)
+
+
+# fit B (the paper-scoring fit) and the double-counting version of fit A, C3 and C6 cells
+for key in ("hh", "he", "sh", "se", "gh", "fh", "fe"):
+    v = fit[CELLS[key]]
+    put(f"{key}_Bdtau", s(v["fit"]["B"]["d_tau"]))
+    put(f"{key}_Bdtauci", ci(v["ci95"]["B_dtau"]))
+    put(f"{key}_Bdmu", s(v["fit"]["B"]["d_mu"]))
+    put(f"{key}_Bdmuci", ci(v["ci95"]["B_dmu"]))
+    put(f"{key}_dupdtau", s(v["fit"]["A_dup"]["d_tau"]))
+    put(f"{key}_dupdtauci", ci(v["ci95"]["Adup_dtau"]))
+
+# independence of ISO acceptances within pools (iso_clustering.py)
+cl = json.loads((RA / "iso_clustering.json").read_text())
+for key, cell in (("hh", "C3 Haiku Hard (corr)"), ("he", "C3 Haiku Easy (corr)"), ("sh", "C3 Sonnet Hard (corr)"),
+                  ("se", "C3 Sonnet Easy (corr)"), ("gh", "C6 gpt-oss Hard"), ("fh", "C6 gemini-flash Hard"),
+                  ("fe", "C6 gemini-flash Easy"), ("ga", "C6 gpt-oss All"), ("fa", "C6 gemini-flash All")):
+    c = cl[cell]
+    put(f"{key}_indn", c["n"])
+    put(f"{key}_indobs", r(c["any_obs"]))
+    put(f"{key}_indpred", r(c["any_pred"]))
+    put(f"{key}_indpairs", f'{c["pairs_obs"]:.0f}')
+    put(f"{key}_indpairsexp", f'{c["pairs_exp"]:.1f}')
+    put(f"{key}_indp", f'{c["p_cluster"]:.3f}')
+
+# EACH on the first study (each_arm.py)
+ea = json.loads((RA / "each_arm.json").read_text())
+for key, cell in (("hh", "haiku_corrected_UNSOLVED"), ("he", "haiku_corrected_SOLVED"),
+                  ("sh", "sonnet_corrected_UNSOLVED"), ("se", "sonnet_corrected_SOLVED"),
+                  ("hp", "haiku_prereg_UNSOLVED"), ("sp", "sonnet_prereg_UNSOLVED")):
+    e = ea[cell]
+    for arm in ("ISO", "EACH", "PICK"):
+        put(f"{key}_{arm.lower()}F", r(e["rates"][arm]["F"]))
+        put(f"{key}_{arm.lower()}H", r(e["rates"][arm]["H"]))
+        put(f"{key}_{arm.lower()}N", e["rates"][arm]["n"])
+    for nm, tag in (("EACH_minus_ISO", "dei"), ("PICK_minus_EACH", "dpe")):
+        d = e["diffs"][nm]
+        put(f"{key}_{tag}", s(d["dF"], 3))
+        put(f"{key}_{tag}ci", ci(d["ci95"], 3))
+        put(f"{key}_{tag}n", d["n"])
+
+# headline versions and A5 partial areas (headline_versions.py)
+hv = json.loads((RA / "headline_versions.json").read_text())
+for m, mk in (("haiku", "h"), ("sonnet", "s")):
+    for tag, tk in (("prereg_allTA", "pre"), ("corr_allTA", "cor"), ("corr_both", "both")):
+        x = hv[f"{m}_{tag}"]
+        put(f"hv{mk}{tk}n", x["n"])
+        put(f"hv{mk}{tk}fiso", r(x["F_iso"]))
+        put(f"hv{mk}{tk}fpick", r(x["F_pick"]))
+        put(f"hv{mk}{tk}d", s(x["dF"], 3))
+        put(f"hv{mk}{tk}dci", ci(x["ci95"], 3))
+        put(f"hv{mk}{tk}ratio", f'{x["ratio"]:.1f}')
+for kind, kk in (("prereg", "p"), ("audited_sensitivity", "c")):
+    x = hv[f"a5_{kind}_UNSOLVED"]
+    put(f"afive{kk}n", x["n"])
+    put(f"afive{kk}pick", r(x["pauc_pick"]))
+    put(f"afive{kk}iso", r(x["pauc_iso"]))
+    put(f"afive{kk}d", s(x["diff"], 3))
+    put(f"afive{kk}dci", ci(x["ci95"], 3))
+    put(f"afive{kk}rlo", f'{100 * x["ci_rel_iso"][0]:.0f}'.replace("-", "\\ensuremath{-}"))
+    put(f"afive{kk}rhi", f'{100 * x["ci_rel_iso"][1]:+.0f}')
+    put(f"afive{kk}fmax", r(x["fa_max"]))
+
+# label sensitivity on the easy stratum (label_sensitivity.py)
+ls = json.loads((RA / "label_sensitivity.json").read_text())
+for key, cell in (("he", "C3 Haiku Easy (corr)"), ("se", "C3 Sonnet Easy (corr)")):
+    x = ls[cell]
+    put(f"{key}_labn", x["n"])
+    put(f"{key}_labfiso", r(x["F_iso"]))
+    put(f"{key}_labfpick", r(x["F_pick"]))
+    put(f"{key}_labd", s(x["dF"], 3))
+    put(f"{key}_labdci", ci(x["ci95"], 3))
+
+# all mitigation legs (mitigation_legs.py)
+ml = json.loads((RA / "mitigation_legs.json").read_text())
+for cell, ck in (("math_gptoss", "mg"), ("math_gemini", "mf"), ("science_haiku", "zh"), ("science_gptoss", "zg"),
+                 ("science_gemini", "zm"), ("science_gemini_low", "zl"), ("science_hydrogen", "zy")):
+    for arm in ("ISO", "PICK", "EACH", "FF"):
+        put(f"ml{ck}{arm.lower()}F", r(ml[cell][arm]["F"]))
+        put(f"ml{ck}{arm.lower()}H", r(ml[cell][arm]["H"]))
+
+# first study's planned primary test and its companions (stored result files of the first study)
+V1C3 = (HERE.parent.parent / "exps" / "c3") if (HERE.parent.parent / "exps" / "c3").exists() else (HERE.parent.parent / "when-no-candidate-is-correct-chaitshar" / "exps" / "c3")
+rh = {}
+for line in (V1C3 / "results.txt").read_text().splitlines():
+    if ": " in line:
+        k, v = line.split(": ", 1)
+        try:
+            rh[k] = json.loads(v)
+        except Exception:
+            pass
+rs = json.loads((V1C3 / "results_sonnet.json").read_text())
+sens = json.loads((V1C3 / "results_sensitivity.json").read_text())
+put("hone_b", s(rh["H1"]["b"], 3))
+put("hone_bci", ci(rh["H1"]["ci95"], 3))
+put("hone_p", r(rh["H1"]["p_one_sided"]))
+put("hone_holm", r(rh["holm"]["H1"]))
+put("hone_n", rh["H1"]["n"])
+put("hone_ncomp", rh["H1"]["n_comps"])
+put("hone_u", s(rh["D_unsolved"]["mean"], 3))
+put("hone_uci", ci(rh["D_unsolved"]["ci95"], 3))
+put("hone_sb", s(rs["H1"]["b"], 3))
+put("hone_sp", r(rs["H1"]["p_one_sided"], 2))
+put("hone_cb", s(sens["haiku_all"]["b"], 3))
+put("hone_cp", r(sens["haiku_all"]["b_p_one_sided"]))
+put("hone_csb", s(sens["sonnet_all"]["b"], 3))
+put("hone_csp", r(sens["sonnet_all"]["b_p_one_sided"], 2))
+put("hone_nunsolvedarxiv", rh["H1_family_arxiv"]["n_unsolved"])
+put("hone_nunsolved", rh["D_unsolved"]["n"])
+put("hone_su", s(rs["D_unsolved"]["mean"], 3))
+put("hone_suci", ci(rs["D_unsolved"]["ci95"], 3))
+put("hone_unadj", s(rh["H1_unadjusted"]["diff"], 3))
+put("hone_unadjci", ci(rh["H1_unadjusted"]["ci95"], 3))
+rv = json.loads((V1C3 / "results_review.json").read_text())
+cp = rv["haiku"]["UNSOLVED"]["PICK_claude_picks"]
+put("famhobs", cp["observed"]); put("famhn", cp["n_mixed_pools"]); put("famhexp", f'{cp["expected_if_blind"]:.1f}'); put("famhp", r(cp["p"]))
+cp = rv["sonnet"]["UNSOLVED"]["PICK_claude_picks"]
+put("famsobs", cp["observed"]); put("famsn", cp["n_mixed_pools"]); put("famsexp", f'{cp["expected_if_blind"]:.1f}'); put("famsp", r(cp["p"]))
+
+
+# smaller checks (misc_checks.py)
+mc = json.loads((RA / "misc_checks.json").read_text())
+for rep in ("0", "1", "2"):
+    put(f"cfour{'abc'[int(rep)]}F", r(mc["c4_reps"][rep]["F"]))
+    put(f"cfour{'abc'[int(rep)]}agree", f'{100 * mc["c4_reps"][rep]["agree_first"]:.0f}')
+put("cfourfirstF", r(mc["c4_first_F"]))
+w = mc["wells_iso_any"]
+put("wellsnin", w["n_in"]); put("wellsin", r(w["in"])); put("wellsnout", w["n_out"]); put("wellsout", r(w["out"]))
+for nm, k in (("pos_C6 gpt-oss Hard", "gpos"), ("pos_C3 Haiku Easy (corr)", "hepos")):
+    a, b, c = mc[nm]["counts"]
+    put(f"{k}A", a); put(f"{k}B", b); put(f"{k}C", c); put(f"{k}P", r(mc[nm]["p"]))
+sl = mc["science_length"]
+put("lenntp", sl["n_tp"]); put("lenshort", sl["true_shortest"]); put("lentrue", f'{sl["true_mean"]:.1f}')
+put("lentruemax", sl["true_max"]); put("lenneg", f'{sl["neg_mean"]:.1f}'); put("lennegmin", sl["neg_min"])
+for hc, k in (("C3 Haiku Hard (corr)", "hh"), ("C3 Sonnet Hard (corr)", "sh"), ("C6 gpt-oss Hard", "gh"), ("C6 gemini-flash Hard", "fh")):
+    x = mc[f"pred_{hc}"]
+    put(f"{k}_lpred", f'{x["pred_F_pick"]:.2f}')
+    put(f"{k}_lobs", f'{x["obs_F_pick"]:.2f}')
+# exact McNemar for the own-answer control (analysis_b)
+RB = json.loads((HERE.parent / "results" / "results_b.json").read_text())["c5_own_removal"]["subsets"]
+for sub, k in (("all_38", "all"), ("corrected_33", "corr")):
+    x = RB[sub]
+    put(f"cfive{k}nten", x["d_c5_n10"]); put(f"cfive{k}nzero", x["d_c5_n01"])
+    put(f"cfive{k}pex", f'{x["d_c5_p_exact_one_sided"]:.5f}'.rstrip("0"))
+    put(f"cfive{k}red", s(x["effect_reduction_d_c3_minus_d_c5"], 3))
+    put(f"cfive{k}redci", ci(x["effect_reduction_ci95"], 3))
+    put(f"cfive{k}dthree", s(x["d_c3"], 3))
+
 # --- agreement between the two analysis pipelines (results/diff_report.json) ---
 V2DIR = HERE.parent
 dr = json.loads((V2DIR / "results" / "diff_report.json").read_text())

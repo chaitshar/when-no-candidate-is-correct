@@ -47,12 +47,19 @@ z = stats.norm.ppf
 Phi = stats.norm.cdf
 
 
+_GL_X, _GL_W = np.polynomial.legendre.leggauss(160)
+
+
 def p_right(mu, tau, K):
-    m = GRID > tau
-    if not m.any():
+    # 4 Dec 2026 (v2.5 review 3.4): integrate from tau exactly (Gauss-Legendre on
+    # [tau, max(tau, mu) + 10]) so the likelihood is smooth in tau; the earlier version
+    # snapped tau to a 0.005 grid and the optimiser could stop early in the easy cells.
+    hi = max(tau, mu, 0.0) + 10.0
+    if hi <= tau:
         return 0.0
-    f = stats.norm.pdf(GRID[m] - mu) * PHI_G[m] ** (K - 1)
-    return float(np.trapezoid(f, dx=DX))
+    x = 0.5 * (hi - tau) * _GL_X + 0.5 * (hi + tau)
+    f = stats.norm.pdf(x - mu) * stats.norm.cdf(x) ** (K - 1)
+    return float(0.5 * (hi - tau) * np.dot(_GL_W, f))
 
 
 def p_none(mu, tau, K):
@@ -157,6 +164,11 @@ def hautus(h_sum, f_sum, n):
 
 # ---------------------------------------------------------------- per cell
 
+def _wu(e):
+    u = e.get("iso_wrong_unique")
+    return u if u is not None else list(e["iso_ta"]) + list(e["iso_tp_wrong"])
+
+
 def suff(events):
     K = events[0]["K"]
     n = len(events)
@@ -168,9 +180,12 @@ def suff(events):
         "pk_r": sum(e["tp_out"] == "R" for e in events),
         "pk_w": sum(e["tp_out"] == "W" for e in events),
         "pk_n": sum(e["tp_out"] == "N" for e in events),
-        # ISO per candidate
-        "iw_n": sum(len(e["iso_ta"]) + len(e["iso_tp_wrong"]) for e in events),
-        "iw_k": sum(sum(e["iso_ta"]) + sum(e["iso_tp_wrong"]) for e in events),
+        # ISO per candidate: each distinct wrong candidate once (4 Dec 2026, review 3.3)
+        "iw_n": sum(len(_wu(e)) for e in events),
+        "iw_k": sum(sum(_wu(e)) for e in events),
+        # the v2.5 count, which used the TP pool's reused wrong candidates twice
+        "iw_n_dup": sum(len(e["iso_ta"]) + len(e["iso_tp_wrong"]) for e in events),
+        "iw_k_dup": sum(sum(e["iso_ta"]) + sum(e["iso_tp_wrong"]) for e in events),
         "ir_n": n,
         "ir_k": sum(e["iso_tp_right"] for e in events),
         # ISO paper scoring
@@ -187,6 +202,8 @@ def fit_cell(s):
     mu_i, tau_i = fit_iso_events(s["iw_n"], s["iw_k"], s["ir_n"], s["ir_k"])
     out["A"] = {"mu_pick": mu_p, "tau_pick": tau_p, "mu_iso": mu_i, "tau_iso": tau_i,
                 "d_mu": mu_p - mu_i, "d_tau": tau_p - tau_i, "pick_gof_G": G, "pick_gof_p": pg}
+    mu_d, tau_d = fit_iso_events(s["iw_n_dup"], s["iw_k_dup"], s["ir_n"], s["ir_k"])
+    out["A_dup"] = {"d_mu": mu_p - mu_d, "d_tau": tau_p - tau_d}
     mu_p2, tau_p2 = fit_pick_paper(n, s["pk_ta"], s["pk_r"], K)
     mu_i2, tau_i2 = fit_iso_paper(n, s["iso_any"], int(round(s["iso_h"] * 1000)), K)
     out["B"] = {"mu_pick": mu_p2, "tau_pick": tau_p2, "mu_iso": mu_i2, "tau_iso": tau_i2,
@@ -207,13 +224,18 @@ def iso_independence_check(events):
     # distribution of number accepted among K wrongs on TA vs Binomial(K, fw)
     counts = np.bincount([sum(e["iso_ta"]) for e in events], minlength=K + 1)
     expb = len(events) * stats.binom.pmf(np.arange(K + 1), K, fw)
-    return {"f_wrong_TA": fw, "ISO_any_obs": obs, "ISO_any_pred_indep": pred,
+    # Monte Carlo test (4 Dec 2026): under independence with the observed per-candidate rate,
+    # how often is ISO_any as low as (or lower than) observed? one-sided, 20000 draws
+    rng = np.random.default_rng(20261204)
+    sim = (rng.random((20000, len(events), K)) < fw).any(axis=2).mean(axis=1)
+    p_low = float((sim <= obs + 1e-12).mean())
+    return {"f_wrong_TA": fw, "ISO_any_obs": obs, "ISO_any_pred_indep": pred, "p_clustering": p_low,
             "n_accepted_hist": counts.tolist(), "binom_expected": [round(x, 2) for x in expb]}
 
 
 def boot(events, rng):
     keys = list(range(len(events)))
-    res = {"A_dmu": [], "A_dtau": [], "B_dmu": [], "B_dtau": []}
+    res = {"A_dmu": [], "A_dtau": [], "B_dmu": [], "B_dtau": [], "Adup_dtau": []}
     for _ in range(NBOOT):
         idx = rng.integers(0, len(keys), len(keys))
         s = suff([events[i] for i in idx])
@@ -222,6 +244,7 @@ def boot(events, rng):
         res["A_dtau"].append(f["A"]["d_tau"])
         res["B_dmu"].append(f["B"]["d_mu"])
         res["B_dtau"].append(f["B"]["d_tau"])
+        res["Adup_dtau"].append(f["A_dup"]["d_tau"])
     return {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in res.items()}
 
 

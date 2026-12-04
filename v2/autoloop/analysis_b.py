@@ -6,6 +6,7 @@ or C3 harness/parse.py). Implements independent inline regex parsers, pure-Pytho
 math equivalence grading, Acklam Phi^-1, Hautus (1995) SDT, and 5,000-resample bootstraps.
 """
 import argparse
+import unicode_math  # noqa: E402
 import ast
 import cmath
 from collections import Counter
@@ -523,6 +524,7 @@ def _paren_letter(s: str) -> Optional[str]:
 
 
 def _math_equal(a: str, b: str) -> bool:
+    a, b = unicode_math.normalise(a), unicode_math.normalise(b)  # fix 4 Dec 2026 (v2.5 review 3.1)
     na = _norm_math(a)
     nb = _norm_math(b)
     if na == nb:
@@ -988,6 +990,10 @@ def _compute_c5_own_subset(
         "effect_reduction_d_c3_minus_d_c5": b_red["mean"],
         "effect_reduction_ci95": b_red["ci95"],
         "kill_own_sole_driver": kill_sole,
+        # exact one-sided McNemar on the paired TA outcomes (4 Dec 2026, v2.5 review 2.7)
+        "d_c5_n10": sum(1 for x in d_c5_vals if x > 0),
+        "d_c5_n01": sum(1 for x in d_c5_vals if x < 0),
+        "d_c5_p_exact_one_sided": _mcnemar_one_sided_b(sum(1 for x in d_c5_vals if x > 0), sum(1 for x in d_c5_vals if x < 0)),
     }
 
 
@@ -2557,6 +2563,14 @@ def _clopper_pearson_ci95_b(k: int, n: int) -> List[float]:
                 u_lo = mid
         hi = 0.5 * (u_lo + u_hi)
     return [lo, hi]
+
+
+def _mcnemar_one_sided_b(n10: int, n01: int) -> float:
+    """P(at most n01 of the n10 + n01 discordant pairs go the other way) under p = 1/2."""
+    m = n10 + n01
+    if m <= 0:
+        return 1.0
+    return sum(math.comb(m, j) for j in range(n01 + 1)) / (2 ** m)
 
 
 def _exact_mcnemar_b(n10: int, n01: int) -> float:
