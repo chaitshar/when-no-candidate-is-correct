@@ -223,6 +223,7 @@
     font-size: 13px;
     font-family: inherit;
   }
+  .frag { color: #777; font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -363,25 +364,80 @@ const MATH_OPTS = {
     { left: "\\(", right: "\\)", display: false },
     { left: "$", right: "$", display: false }
   ],
-  throwOnError: false,
+  ignoredClasses: ["nomath", "ans-raw"],
+  throwOnError: true,
+  errorCallback: () => {},
   strict: "ignore"
 };
 
-// A text cut at the front ("...") can start in the middle of a formula. Re-open the formula so the rest pairs up.
-function fixTail(str) {
-  let s = String(str || "");
-  if (!s.startsWith("...")) return s;
-  const singles = (s.replace(/\\\$/g, "").replace(/\$\$/g, "").match(/\$/g) || []).length;
-  if (singles % 2 === 1) return "...$" + s.slice(3);
-  const firstClose = s.indexOf("\\)"), firstOpen = s.indexOf("\\(");
-  if (firstClose !== -1 && (firstOpen === -1 || firstClose < firstOpen)) return "...\\(" + s.slice(3);
-  const firstCloseD = s.indexOf("\\]"), firstOpenD = s.indexOf("\\[");
-  if (firstCloseD !== -1 && (firstOpenD === -1 || firstCloseD < firstOpenD)) return "...\\[" + s.slice(3);
-  return s;
+// Text cut at the front ("...") can start inside a formula, which breaks how the $ signs pair up.
+// Find the first point from which every formula opens and closes cleanly; show the part before it as plain text.
+function mathBalanced(s) {
+  let i = 0, close = null, start = 0;
+  while (i < s.length) {
+    if (s[i] === "\\" && s[i + 1] === "$") { i += 2; continue; }
+    const two = s.slice(i, i + 2);
+    if (close === null) {
+      if (two === "$$") { close = "$$"; start = i; i += 2; continue; }
+      if (s[i] === "$") { close = "$"; start = i; i += 1; continue; }
+      if (two === "\\[") { close = "\\]"; start = i; i += 2; continue; }
+      if (two === "\\(") { close = "\\)"; start = i; i += 2; continue; }
+      if (two === "\\]" || two === "\\)") return false;
+      i += 1;
+    } else {
+      if (s.startsWith(close, i)) {
+        const body = s.slice(start, i);
+        if (close === "$" && (/\n\s*\n/.test(body) || body.length > 400)) return false;
+        if (/(^|\n)\s*(#{1,6} |\|[-: |]+\|)/.test(body)) return false;
+        i += close.length; close = null;
+        continue;
+      }
+      i += 1;
+    }
+  }
+  return close === null;
+}
+function splitSafe(str) {
+  const s = String(str || "");
+  if (mathBalanced(s)) return ["", s];
+  const cuts = [];
+  for (let i = 1; i < s.length; i++) {
+    const c = s[i - 1], two = s.slice(i - 2, i);
+    if (c === "\n" || two === "$$" || two === "\\]" || two === "\\)" || (c === "$" && s[i] !== "$")) cuts.push(i);
+  }
+  for (const k of cuts) if (mathBalanced(s.slice(k))) return [s.slice(0, k), s.slice(k)];
+  return [s, ""];
+}
+
+
+// The cut-off piece before the first clean formula: typeset it if KaTeX can, otherwise show it greyed out.
+function fragmentHtml(plain) {
+  if (!plain) return "";
+  let body = plain.startsWith("...") ? plain.slice(3) : plain;
+  const m = body.match(/^([\s\S]*?)(\$\$|\$|\\\]|\\\))([\s\S]*)$/);
+  if (m && window.katex) {
+    try {
+      const html = katex.renderToString(m[1], { throwOnError: true, displayMode: m[2] === "$$" || m[2] === "\\]", strict: "ignore" });
+      return `<span class="nomath">…</span>${html}<span class="nomath">${esc(m[3])}</span>`;
+    } catch (e) {}
+  }
+  return `<span class="nomath frag" title="This text was cut off at the start, so it is shown as written">${esc(plain)}</span>`;
+}
+
+
+// Light markdown outside formulas: "## Heading" lines and **bold** on lines without $.
+function mdLite(h) {
+  return h.split("\n").map(line => {
+    const hm = line.match(/^\s*#{1,6}\s+(.*)$/);
+    if (hm && !/\$/.test(line)) return `<strong>${hm[1]}</strong>`;
+    if (!/\$|\\\(|\\\[/.test(line)) return line.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    return line;
+  }).join("\n");
 }
 
 function textBox(str) {
-  return `<div class="box textmath">${esc(fixTail(str))}</div>`;
+  const [plain, math] = splitSafe(str);
+  return `<div class="box textmath">${fragmentHtml(plain)}${mdLite(esc(math))}</div>`;
 }
 
 // An answer is shown twice: typeset, and exactly as written underneath.
@@ -395,11 +451,12 @@ function typeset() {
   document.querySelectorAll(".ans-render").forEach(el => {
     const t = (el.getAttribute("data-tex") || "").trim();
     if (!t) return;
+    if (/^\(no\b/i.test(t) || /[a-z]{3,}\s+[a-z]{3,}\s+[a-z]{3,}/i.test(t.replace(/\\[a-zA-Z]+/g, ""))) { el.textContent = t; return; }
     if (/\$|\\\(|\\\[/.test(t)) {
       el.textContent = t;
       if (window.renderMathInElement) renderMathInElement(el, MATH_OPTS);
     } else if (/[\\^_{}]/.test(t) || /^[\s0-9a-zA-Z+\-*\/().,=<>!|]{1,40}$/.test(t) && !/[a-zA-Z]{4,}/.test(t)) {
-      try { katex.render(t, el, { throwOnError: false, displayMode: false, strict: "ignore" }); }
+      try { katex.render(t, el, { throwOnError: true, displayMode: false, strict: "ignore" }); }
       catch (e) { el.textContent = t; }
     } else {
       el.textContent = t;
