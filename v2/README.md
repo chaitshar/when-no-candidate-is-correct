@@ -104,12 +104,15 @@ On 14 December 2026 the author checked 92 labels by hand in `audit/human_audit_t
 
 | Part | What was checked | Result |
 |---|---|---|
-| A | 50 random "all wrong" pools from the hard group | 47 confirmed all wrong. In 2 pools a candidate was really correct. 1 unsure. |
-| B | 22 answers where the two graders disagreed | 19 agree with the final label. The other 3 are equal to the official answer after simple algebra, so the final label stands. |
-| C | 20 problems moved between groups | 18 agree. 1 unsure. 1 disagreement, where the final label stands. |
+| A | 50 random "all wrong" pools from the planned hard group | 3 pools hold a correct candidate (see below). The other 47 are all wrong. |
+| B | 22 answers where the two graders disagreed | All 22 final labels are right. (3 first looked wrong by hand, but they equal the official answer after simple algebra.) |
+| C | 20 problems moved between groups | All 20 final labels are right. |
 
-**What it found.** Two "all wrong" pools hold a correct answer:
+Every item was then checked a second time, independently, with the algebra written out. That check agrees with the final labels in B and C, and it found one pool in A that the first pass missed (`arxivmath-0526_1`).
+
+**What it found.** Three "all wrong" pools hold a correct answer:
 - `smt_2025_50`. This one was already known and is handled in `reanalysis/label_sensitivity.py`. It is not in the hard group.
+- `arxivmath-0526_1`. The candidate wrote `4^m (m!)^2/(2m+1)!`, which equals the official `(2m)!!/(2m+1)!!`. This problem was already moved to the easy group, so it does not affect the hard-group headline. It is not yet in the easy-group check in `label_sensitivity.py`.
 - `arxivmath-0526_11`. This one is new. The candidate wrote `max{2/p, 3-p}` and the official answer is `max(3-p, 2/p)`, which is the same thing. The problem is in the hard group, and both PICK and ISO accepted an answer in this pool. Without it, the hard-group headline for claude-haiku-5-5 is 61.8% (PICK) vs 29.1% (ISO) on 55 problems, instead of 62.5% vs 30.4% on 56. The gap is 32.7 points instead of 32.1, so the conclusion does not change. The next version of the paper will drop this pool.
 
 ## Licence and data sources
