@@ -2,7 +2,7 @@
 
 **When every answer is wrong, will an AI judge still pick one?**
 
-This repository has the code, data and papers for two studies by Chaitanya Sharma. The latest paper is **"Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together"** ([PDF](v2/paper_conf/Lineups-Without-a-Culprit-v2.6.pdf)).
+This repository has the code, data and papers for two studies by Chaitanya Sharma. The latest paper is **"Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together"** ([PDF](v2/paper_conf/Lineups-Without-a-Culprit-v2.7.pdf)).
 
 ## The idea in one minute
 

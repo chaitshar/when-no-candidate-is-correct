@@ -2,8 +2,8 @@
 
 Code and data for "Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together" by Chaitanya Sharma.
 
-- **Paper:** [`paper_conf/Lineups-Without-a-Culprit-v2.6.pdf`](paper_conf/Lineups-Without-a-Culprit-v2.6.pdf) (LaTeX source: `paper_conf/main.tex`)
-- **Release:** `v2.6`
+- **Paper:** [`paper_conf/Lineups-Without-a-Culprit-v2.7.pdf`](paper_conf/Lineups-Without-a-Culprit-v2.7.pdf) (LaTeX source: `paper_conf/main.tex`)
+- **Release:** `v2.7`
 
 For a short, plain explanation of the study, see the [main README](../README.md).
 
@@ -83,6 +83,7 @@ The scripts in `reanalysis/` also need `numpy` and `scipy` (`pip install numpy s
 
 ## Versions
 
+- **v2.7:** Adds the result of the hand check of 92 labels (see below). The paper's limits section now gives the corrected hard-group rates.
 - **v2.6:** Fixed how the graders read Unicode math symbols. This moved six gpt-oss problems and one Gemini problem out of the "hard" group. The paper now also reports the first study's planned main test, all fix variants, and extra checks.
 - **v2.5:** Both analysis programs now treat equal answers written in different forms as equal (for example `(n+7)/5` and `\frac{n+7}{5}`). The two programs now agree on every count and rate.
 - **v2.0 to v2.4:** Earlier versions.
@@ -113,7 +114,7 @@ Every item was then checked a second time, independently, with the algebra writt
 **What it found.** Three "all wrong" pools hold a correct answer:
 - `smt_2025_50`. This one was already known and is handled in `reanalysis/label_sensitivity.py`. It is not in the hard group.
 - `arxivmath-0526_1`. The candidate wrote `4^m (m!)^2/(2m+1)!`, which equals the official `(2m)!!/(2m+1)!!`. This problem was already moved to the easy group, so it does not affect the hard-group headline. It is not yet in the easy-group check in `label_sensitivity.py`.
-- `arxivmath-0526_11`. This one is new. The candidate wrote `max{2/p, 3-p}` and the official answer is `max(3-p, 2/p)`, which is the same thing. The problem is in the hard group, and both PICK and ISO accepted an answer in this pool. Without it, the hard-group headline for claude-haiku-5-5 is 61.8% (PICK) vs 29.1% (ISO) on 55 problems, instead of 62.5% vs 30.4% on 56. The gap is 32.7 points instead of 32.1, so the conclusion does not change. The next version of the paper will drop this pool.
+- `arxivmath-0526_11`. This one is new. The candidate wrote `max{2/p, 3-p}` and the official answer is `max(3-p, 2/p)`, which is the same thing. The problem is in the hard group, and both PICK and ISO accepted an answer in this pool. Without it, the hard-group headline for claude-haiku-5-5 is 61.8% (PICK) vs 29.1% (ISO) on 55 problems, instead of 62.5% vs 30.4% on 56. The gap is 32.7 points instead of 32.1, so the conclusion does not change. The paper (v2.7) reports this in its limits section. The main tables still use the planned set of 56 problems.
 
 ## Licence and data sources
 
