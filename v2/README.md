@@ -94,9 +94,23 @@ Thanks to Dhruv Dubey, whose careful checks led to many of these fixes.
 - The mechanism tests (C4, C5) and two of the three fixes use one judge, claude-haiku-5-5.
 - The planned main test of C6 (other companies' judges on math) did not support the effect. Both C6 judges also had fewer usable problems than planned.
 - The science test (C9) is small: pools from only 10 papers.
-- "Right" and "wrong" come from automatic grading with two separate graders. A blind hand check of 92 labels is in progress (`audit/`).
+- "Right" and "wrong" come from automatic grading with two separate graders. See the hand check below.
 - "Planned" means saved in a locked file before the judges were called. It was not filed with a public registry.
 - Some files contain file paths from the author's computer. We left them as they are, because changing them would break the SHA-256 locks.
+
+## Hand check of the labels
+
+On 14 December 2026 the author checked 92 labels by hand in `audit/human_audit_tool.html`, without seeing the automatic labels. The answers are in `audit/human_audit_results.json`.
+
+| Part | What was checked | Result |
+|---|---|---|
+| A | 50 random "all wrong" pools from the hard group | 47 confirmed all wrong. In 2 pools a candidate was really correct. 1 unsure. |
+| B | 22 answers where the two graders disagreed | 19 agree with the final label. The other 3 are equal to the official answer after simple algebra, so the final label stands. |
+| C | 20 problems moved between groups | 18 agree. 1 unsure. 1 disagreement, where the final label stands. |
+
+**What it found.** Two "all wrong" pools hold a correct answer:
+- `smt_2025_50`. This one was already known and is handled in `reanalysis/label_sensitivity.py`. It is not in the hard group.
+- `arxivmath-0526_11`. This one is new. The candidate wrote `max{2/p, 3-p}` and the official answer is `max(3-p, 2/p)`, which is the same thing. The problem is in the hard group, and both PICK and ISO accepted an answer in this pool. Without it, the hard-group headline for claude-haiku-5-5 is 61.8% (PICK) vs 29.1% (ISO) on 55 problems, instead of 62.5% vs 30.4% on 56. The gap is 32.7 points instead of 32.1, so the conclusion does not change. The next version of the paper will drop this pool.
 
 ## Licence and data sources
 
