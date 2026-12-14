@@ -26,12 +26,12 @@ def _root(env, candidates):
     raise SystemExit(f"set {env}: none of {[str(c) for c in candidates]} exists")
 
 
-V2 = _root("LINEUPS_V2", [_HERE.parent if (_HERE.parent / "autoloop").exists() else _HERE / "_none",
+V2 = _root("LINEUPS_V2", [_HERE.parent if (_HERE.parent / "pipeline").exists() else _HERE / "_none",
                           _HERE.parent.parent / "v2-upgrade"])
 V1 = _root("LINEUPS_V1", [_HERE.parent.parent if (_HERE.parent.parent / "exps" / "c3").exists() else _HERE / "_none",
                           _HERE.parent.parent / "when-no-candidate-is-correct-chaitshar"])
 
-sys.path.insert(0, str(V2 / "autoloop"))
+sys.path.insert(0, str(V2 / "pipeline"))
 sys.path.insert(0, str(V2 / "scripts"))
 import analysis_a as A  # noqa: E402
 import analyze_sdt_and_subgroups as S  # noqa: E402  (imports v1 harness/parse)
@@ -109,7 +109,7 @@ def c3_cells():
 
 def _b_grades(model, pools):
     import json
-    sys.path.insert(0, str(V2 / "autoloop"))
+    sys.path.insert(0, str(V2 / "pipeline"))
     import analysis_b as B
     gold = {p["pid"]: p["gold"] for p in pools}
     d = V2 / f"exps/c6_crossvendor/raw_math_{model}_solve"

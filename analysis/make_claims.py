@@ -292,7 +292,7 @@ def main():
     # fixed design constants (from preregistrations)
     add("band_lo", "0.2", "exps/screens/PREREGISTRATION_v2.md"); add("band_hi", "0.8", "exps/screens/PREREGISTRATION_v2.md")
     add("c3_gate_parse", "0.90", "exps/c3/PREREGISTRATION.md"); add("c3_gate_diff", "0.10", "exps/c3/PREREGISTRATION.md")
-    add("eq_margin", "0.10", "exps/c2_confirm/PREREGISTRATION.md"); add("cli_version", "2.1.317", "loop/STEER.md"); add("cli_version_c3", "2.1.318", "exps/c3/PREREGISTRATION.md")
+    add("eq_margin", "0.10", "exps/c2_confirm/PREREGISTRATION.md"); add("cli_version", "2.1.317", "exps/c2_confirm/PREREGISTRATION.md"); add("cli_version_c3", "2.1.318", "exps/c3/PREREGISTRATION.md")
     add("c3_n_dup", str(len(j("exps/c3/duplicates_of_used.json"))), "exps/c3/duplicates_of_used.json")
     add("lvl95", "95\\%", "exps/c2_confirm/PREREGISTRATION.md"); add("lvl90", "90\\%", "exps/c2_confirm/PREREGISTRATION.md")
     # ledger and cost

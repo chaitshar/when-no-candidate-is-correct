@@ -2,7 +2,7 @@
 import json, sys
 from pathlib import Path
 import common as C
-sys.path.insert(0, str(C.V2 / "autoloop"))
+sys.path.insert(0, str(C.V2 / "pipeline"))
 import analysis_b as B
 
 bank = C.A.load_json(C.V2 / "banks/locked_v2/c6_crossvendor_math.json")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write paper/refs.bib from evidence/citations/<key>.json for every key cited in paper/main.tex.
+"""Write paper/refs.bib from data/citations/<key>.json for every key cited in paper/main.tex.
 The title field is the fetched title, verbatim; the status label goes in note."""
 import json, re
 s = open("paper/main.tex").read()
@@ -8,7 +8,7 @@ for c in re.findall(r"\\cite\w*(?:\[[^\]]*\])*\{([^}]+)\}", s):
     cited |= {k.strip() for k in c.split(",")}
 out = []
 for k in sorted(cited):
-    d = json.load(open(f"evidence/citations/{k}.json"))
+    d = json.load(open(f"data/citations/{k}.json"))
     au = d.get("authors_bib") or d.get("authors", "")
     if isinstance(au, list):
         au = " and ".join(au)

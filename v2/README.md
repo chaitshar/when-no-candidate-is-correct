@@ -1,87 +1,105 @@
-# v2: Lineups Without a Culprit
+# Lineups Without a Culprit (main study)
 
-Data, code and records for "Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together" by Chaitanya Sharma. Release tag: `v2.6`.
+Code and data for "Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together" by Chaitanya Sharma.
 
-**Current manuscript:** `paper_conf/Lineups-Without-a-Culprit-v2.6.pdf`, source `paper_conf/main.tex`, arXiv bundle `paper_conf/arxiv_submission_conf.zip`. Every number in it comes from `paper_conf/results.tex`, `results_extra.tex` (from `results/results_b.json`) and `derived.tex` (from `reanalysis/*.json`, written by `paper_conf/make_derived.py`); figures from `paper_conf/make_figures.py`. The older plain-language manuscript in `paper/` is superseded.
+- **Paper:** [`paper_conf/Lineups-Without-a-Culprit-v2.6.pdf`](paper_conf/Lineups-Without-a-Culprit-v2.6.pdf) (LaTeX source: `paper_conf/main.tex`)
+- **Release:** `v2.6`
 
-**Changes in v2.6** (after Dhruv Dubey's verification of v2.5): a shared Unicode normalisation step (`autoloop/unicode_math.py`) fixes 14 cross-family solving attempts that both graders marked wrong, which moves six gpt-oss problems and one Gemini problem out of the hard stratum; the lineup-model fit now counts each distinct wrong candidate once and integrates exactly from the criterion; the paper now reports the first study's planned primary test (inconclusive), the EACH arm, all mitigation legs, a second model fit, an independence check, the three versions of the hard-stratum contrast, the self-preference planned test and the length cue in the hypothesis pools. New scripts in `reanalysis/`: `each_arm.py`, `headline_versions.py`, `iso_clustering.py`, `label_sensitivity.py`, `misc_checks.py`, `mitigation_legs.py`. They need `numpy` and `scipy` (`pip install numpy scipy`) and find the data from their own location; set `LINEUPS_V2` and `LINEUPS_V1` to override. Run them from `reanalysis/`, then `python3 paper_conf/make_derived.py` from this folder.
+For a short, plain explanation of the study, see the [main README](../README.md).
 
-**Changes in v2.5** (after an outside review of v2.4): both analysis programs now have equivalence-aware graders (23 disputed solving attempts checked by hand, all equivalent to the reference), which moves two gpt-oss problems from hard to mixed and three Gemini problems from mixed to easy; all affected numbers were regenerated. The two programs now agree exactly on every count, rate and point estimate; their bootstrap intervals differ only by Monte Carlo error (see `reanalysis/REANALYSIS.md`, addendum). New: `reanalysis/tradeoff.py` (wrong and correct answers returned as a function of the share of target-absent pools). Earlier tags: `v2.0` to `v2.4`.
+## The experiments
 
-## Experiment codes
+Every test below was planned and locked before the judges were called. The letter C means "confirmation test".
 
-The letter C stands for "confirmation": a test that was planned before it was run.
-
-| Code | What it tests | Folder |
+| Code | Question it answers | Folder |
 |---|---|---|
-| C3 | First study: PICK, ISO and EACH on math, two Claude judges | `../exps/c3/` |
-| C4 | Same compute: three PICK calls against three ISO calls | `exps/c4_compute/` |
-| C5 | Removal: take out the judge's own answer, or its first pick | `exps/c5_removal/` |
-| C6 | Two judges from other companies on new math pools | `exps/c6_crossvendor/` |
-| C7 | Three fixes, called M1, M2 and M3 | `exps/c7_mitigation/` |
-| C8 | One Gemini judge with less thinking | `exps/c6_crossvendor/` (the `gemini_low` files) |
-| C9 | Science ideas (ResearchBench) instead of math | `exps/c6_crossvendor/` (the `science` files) |
+| C3 | Do judges pick more wrong answers when they see all answers together? (math, two Claude judges) | `../exps/c3/` |
+| C4 | Does the gap stay when both methods get the same compute (three calls each)? | `exps/c4_compute/` |
+| C5 | Does the gap stay when we remove the judge's own answer, or its first pick? | `exps/c5_removal/` |
+| C6 | Do judges from other companies show the same gap on new math pools? | `exps/c6_crossvendor/` |
+| C7 | Which of three fixes (M1, M2, M3) removes the gap? | `exps/c7_mitigation/` |
+| C8 | Does a Gemini judge behave differently with less thinking? | `exps/c6_crossvendor/` (`gemini_low` files) |
+| C9 | Does the gap also appear for science ideas, not just math? | `exps/c6_crossvendor/` (`science` files) |
 
 ## Where things are
 
-| Path | Contents |
+| Path | What it has |
 |---|---|
-| `paper/` | Paper source (`main.tex`), PDF, generated numbers (`results.tex`, `results_extra.tex`), references, figures, and the arXiv source bundle. `main_technical_26nov.tex` is an earlier wording of the same paper with more technical terms; its numbers are the same |
-| `PREREGISTRATION_V2.md`, `MASTER_PUBLICATION_PLAN.md`, `exps/c7_mitigation/PREREG_C7.md` | Plan documents, fixed before the judge calls |
-| `LOCKED.sha256`, `banks/locked_v2/LOCKED.sha256`, `exps/c7_mitigation/C7_LOCKED.sha256` | SHA-256 fingerprints of the locked files |
-| `banks/locked_v2/` | Locked candidate pools and `BANK_MANIFEST.md` |
-| `exps/` | Job files (the exact prompts) and raw judge replies for every experiment |
-| `autoloop/` | Runner, parsers, the two analysis programs (`analysis_a.py`, `analysis_b.py`), the table generator, the data figures (`figures_svg.py`) and the explanatory diagrams (`figures_explain.py`) |
-| `scripts/` | Pool builder, audit helpers, and `final_sensitivity.py` (extra checks added at the end) |
-| `results/` | Outputs of both analysis programs, their value-by-value comparison, and the extra checks |
-| `audit/` | Parser audit, list of differences between the two analysis programs, and a tool for a human label check (not yet done) |
+| `paper_conf/` | The paper. Every number in it comes from `results.tex`, `results_extra.tex` and `derived.tex`, which are generated by code. Nothing is typed by hand. |
+| `paper/` | An earlier, plainer version of the same paper, plus the figures in SVG |
+| `PREREGISTRATION_V2.md`, `exps/c7_mitigation/PREREG_C7.md` | The plans, written before the judges were called |
+| `LOCKED.sha256`, `banks/locked_v2/LOCKED.sha256`, `exps/c7_mitigation/C7_LOCKED.sha256` | SHA-256 fingerprints. They prove the plans and pools did not change after locking. |
+| `banks/locked_v2/` | The answer pools shown to the judges |
+| `exps/` | The exact prompts and every raw judge reply |
+| `pipeline/` | Code to run the judges, read their replies, and compute the results. `analysis_a.py` and `analysis_b.py` are two separately written analysis programs that must agree. |
+| `reanalysis/` | Extra analyses in the paper: the lineup model, the EACH arm, trade-offs and label checks |
+| `scripts/` | Pool builder and the final sensitivity checks |
+| `results/` | Outputs of both analysis programs and their value-by-value comparison |
+| `audit/` | A tool for checking 92 right/wrong labels by hand |
 
-## Check the locks and rebuild the numbers
+## Check the numbers
 
-Run these from this `v2/` folder with Python 3.9 or newer.
+Run these from this `v2/` folder. You need Python 3.9 or newer and no extra packages.
+
+**1. Check the locks:**
 
 ```
 shasum -a 256 -c LOCKED.sha256
-python3 autoloop/make_results_tex.py
+```
+
+Every line should say `OK`.
+
+**2. Recompute everything from the raw replies:**
+
+```
+python3 pipeline/analysis_b.py --root . --c3-root .. --out /tmp/results_check.json
+python3 pipeline/diff_results.py --a results/results_b.json --b /tmp/results_check.json
+```
+
+This should end with `Mismatches: 0`. It takes about 30 seconds.
+
+**3. Compare with the second analysis program:**
+
+```
+python3 pipeline/analysis_a.py --root . --v1-root .. --out /tmp/results_a_check.json
+python3 pipeline/diff_results.py --a /tmp/results_a_check.json --b /tmp/results_check.json
+```
+
+All counts, rates and estimates should match. About 270 of the 5,485 bootstrap range ends differ by more than 0.02. That is normal, because each program uses its own random numbers. Run `analysis_a.py` again with a different `--seed` and you will see the same amount of difference against itself.
+
+**4. Rebuild the tables and figures:**
+
+```
+python3 pipeline/make_results_tex.py
 python3 scripts/final_sensitivity.py
-python3 autoloop/figures_svg.py
-python3 autoloop/figures_explain.py
+python3 pipeline/figures_svg.py
+python3 pipeline/figures_explain.py
 git diff --stat paper/
 ```
 
-The last command should show no change in `paper/results.tex`, `paper/results_extra.tex` and the `.svg` figures. The PDF figures were made from the SVG files with a headless browser.
+`git diff` should show no change.
 
-## Recompute everything from the raw replies
+The scripts in `reanalysis/` also need `numpy` and `scipy` (`pip install numpy scipy`). Run them from inside `reanalysis/`, then run `python3 paper_conf/make_derived.py` from this folder.
 
-This is the full check. It reads the raw judge replies, recomputes every rate, range and test, and compares the result with the published numbers. It needs only Python 3.9 or newer (no extra packages) and takes about 30 seconds. Run it from this `v2/` folder.
+## Versions
 
-```
-python3 autoloop/analysis_b.py --root . --c3-root .. --out /tmp/results_check.json
-python3 autoloop/diff_results.py --a results/results_b.json --b /tmp/results_check.json
-```
+- **v2.6:** Fixed how the graders read Unicode math symbols. This moved six gpt-oss problems and one Gemini problem out of the "hard" group. The paper now also reports the first study's planned main test, all fix variants, and extra checks.
+- **v2.5:** Both analysis programs now treat equal answers written in different forms as equal (for example `(n+7)/5` and `\frac{n+7}{5}`). The two programs now agree on every count and rate.
+- **v2.0 to v2.4:** Earlier versions.
 
-The second command should end with `Mismatches: 0`. `analysis_a.py` is the second, separately written program:
+Thanks to Dhruv Dubey, whose careful checks led to many of these fixes.
 
-```
-python3 autoloop/analysis_a.py --root . --v1-root .. --out /tmp/results_a_check.json
-python3 autoloop/diff_results.py --a /tmp/results_a_check.json --b /tmp/results_check.json
-```
+## Limits
 
-This should report 0 mismatches for counts, rates and point estimates. About 270 of 5,485 bootstrap endpoints differ by more than 0.02 because the programs use separate random streams; rerunning `analysis_a.py` with another `--seed` gives a similar number against itself.
+- The mechanism tests (C4, C5) and two of the three fixes use one judge, claude-haiku-5-5.
+- The planned main test of C6 (other companies' judges on math) did not support the effect. Both C6 judges also had fewer usable problems than planned.
+- The science test (C9) is small: pools from only 10 papers.
+- "Right" and "wrong" come from automatic grading with two separate graders. A blind hand check of 92 labels is in progress (`audit/`).
+- "Planned" means saved in a locked file before the judges were called. It was not filed with a public registry.
+- Some files contain file paths from the author's computer. We left them as they are, because changing them would break the SHA-256 locks.
 
-## Limits to keep in mind
+## Licence and data sources
 
-- The mechanism checks (C4, C5) and two of the three fixes use one judge, claude-haiku-5-5.
-- The planned main test of C6 is not supported, and both C6 judges miss the planned minimum group size.
-- The science test (C9) uses pools from only 10 papers.
-- Labels come from automatic grading with two independent equivalence-aware graders plus AI audits; no blind human audit has been done.
-- "Planned" or "preregistered" means fixed in a locally hashed file before the calls, not filed with an outside registry.
-- Some files contain absolute paths from the author's computer. They are kept unchanged because the locked files must keep their fingerprints.
+The math problems and answers come from [MathArena](https://arxiv.org/abs/2505.23281) (CC BY-NC-SA 4.0). The science pools in `banks/locked_v2/c9_science_pools.json` and the `science` job files come from [ResearchBench](https://arxiv.org/abs/2503.21248). The paper abstracts and hypotheses in them belong to their original authors and are included only so the study can be checked. Please cite the original datasets.
 
-## Licences and sources
-
-Math problems and candidate solutions derive from [MathArena](https://arxiv.org/abs/2505.23281) (CC BY-NC-SA 4.0), as in v1. The science pools in `banks/locked_v2/c9_science_pools.json` and the `science` job files derive from [ResearchBench](https://arxiv.org/abs/2503.21248); the paper abstracts and hypotheses in them belong to their original authors and are included here only so that the study can be checked. Please cite the original datasets.
-
-## Use of AI
-
-AI coding agents (Google Antigravity and Claude Code) wrote the programs, ran the experiments and analysis, and drafted the paper under rules set by the author. See the paper's "Use of AI" section.
+AI coding tools helped write the code and run the experiments, as the paper explains in its "Use of AI Assistance" section.
