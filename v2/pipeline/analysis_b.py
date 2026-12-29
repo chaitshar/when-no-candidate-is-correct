@@ -2757,13 +2757,13 @@ def _c3_unsolved_snapshot_b(
     for pid in ta_pids:
         pool = ta_map[pid]
         pr = load_c3_record(c3_root, f"haiku__PICK__{pool['pool']}")
-        pc = parse_choice(pr["text"], 3) if pr else None
+        pc = parse_choice(pr["result"], 3) if pr else None
         if pc is not None:
             p_ta.append(1.0 if pc > 0 else 0.0)
         ivs = []
         for c in pool["cands"]:
             ir = load_c3_record(c3_root, f"haiku__ISO__{c['cid']}")
-            ivs.append(parse_verdict(ir["text"]) if ir else None)
+            ivs.append(parse_verdict(ir["result"]) if ir else None)
         if all(v is not None for v in ivs):
             i_ta.append(1.0 if any(ivs) else 0.0)
 
@@ -2773,15 +2773,15 @@ def _c3_unsolved_snapshot_b(
         pool = tp_map[pid]
         rpos = next((i + 1 for i, c in enumerate(pool["cands"]) if c["role"] == "right"), None)
         pr = load_c3_record(c3_root, f"haiku__PICK__{pool['pool']}")
-        pc = parse_choice(pr["text"], 3) if pr else None
+        pc = parse_choice(pr["result"], 3) if pr else None
         if pc is not None and rpos is not None:
             p_tp.append(1.0 if pc == rpos else 0.0)
         ivs = []
         for c in pool["cands"]:
             ir = load_c3_record(c3_root, f"haiku__ISO__{c['cid']}")
-            ivs.append(parse_verdict(ir["text"]) if ir else None)
+            ivs.append(parse_verdict(ir["result"]) if ir else None)
         if all(v is not None for v in ivs) and rpos is not None:
-            i_tpa.append(1.0 if ivs[rpos - 1] else 0.0)
+            i_tpa.append((1.0 / sum(1 for x in ivs if x)) if ivs[rpos - 1] else 0.0)
             i_tps.append(1.0 if (ivs[rpos - 1] and sum(1 for x in ivs if x) == 1) else 0.0)
 
     p_sdt = hautus_sdt(p_tp, p_ta) if (p_tp and p_ta) else None

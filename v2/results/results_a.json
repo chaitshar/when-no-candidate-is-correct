@@ -1,7 +1,7 @@
 {
   "meta": {
     "verifier": "analysis_a",
-    "generated_utc": "2026-12-04T14:56:07Z",
+    "generated_utc": "2026-12-21T20:21:57Z",
     "bootstrap_resamples": 5000,
     "seed": 20261120,
     "strict_mode": true,
@@ -15782,9 +15782,129 @@
     }
   },
   "human_audit": {
-    "status": "pending_user",
+    "status": "complete",
     "file": "audit/human_audit_results.json",
-    "sections": {},
-    "sensitivity": null
+    "exported_at": "2026-12-14T17:21:58.875Z",
+    "sections": {
+      "section_a": {
+        "n_completed": 50,
+        "n_decided": 49,
+        "counts": {
+          "All 3 genuinely wrong": 47,
+          "Hidden equivalent right answer": 2,
+          "Unsure": 1
+        },
+        "n_hidden_right": 2,
+        "n_broken_prompt": 0,
+        "n_flagged": 2,
+        "error_rate_decided": 0.04081632653061224,
+        "error_rate_decided_ci95_exact": [
+          0.004981841834971301,
+          0.1397871870224638
+        ],
+        "error_rate_all": 0.04,
+        "error_rate_all_ci95_exact": [
+          0.004881433426164386,
+          0.13713762560396742
+        ],
+        "hidden_right_pids": [
+          "arxivmath-0526_11",
+          "arxivmath-0526_34"
+        ],
+        "broken_prompt_pids": []
+      },
+      "section_b": {
+        "n_completed": 22,
+        "n_decided": 22,
+        "counts": {
+          "Correct": 19,
+          "Wrong": 3
+        },
+        "n_agree_with_ai": 19,
+        "agreement_rate": 0.8636363636363636,
+        "agreement_rate_ci95_exact": [
+          0.6508779027425919,
+          0.9709441488712534
+        ]
+      },
+      "section_c": {
+        "n_completed": 20,
+        "n_decided": 19,
+        "counts": {
+          "SOLVED (both right)": 14,
+          "Unsure": 1,
+          "MIXED (one right)": 5
+        },
+        "n_agree_with_ai": 18,
+        "agreement_rate": 0.9473684210526315,
+        "agreement_rate_ci95_exact": [
+          0.7397193458047857,
+          0.9986683711958206
+        ]
+      }
+    },
+    "sensitivity": {
+      "flagged_in_c4_unsolved": [
+        "arxivmath-0526_34"
+      ],
+      "flagged_in_c6_crossvendor": [],
+      "baseline_c3_unsolved": {
+        "n_ta": 68,
+        "n_tp": 56,
+        "pick_ta_fa": 0.6323529411764706,
+        "iso_ta_fa": 0.35294117647058826,
+        "pick_tp_hit": 0.5357142857142857,
+        "iso_tp_aligned_hit": 0.4404761904761904,
+        "iso_tp_strict_hit": 0.35714285714285715,
+        "pick_d_prime": null,
+        "pick_c": null,
+        "iso_aligned_d_prime": null,
+        "iso_aligned_c": null,
+        "iso_strict_d_prime": null,
+        "iso_strict_c": null,
+        "delta_d_aligned": null,
+        "delta_c_aligned": null,
+        "delta_d_strict": null,
+        "delta_c_strict": null
+      },
+      "drop_flagged": {
+        "n_ta": 67,
+        "n_tp": 55,
+        "pick_ta_fa": 0.6268656716417911,
+        "iso_ta_fa": 0.3582089552238806,
+        "pick_tp_hit": 0.5272727272727272,
+        "iso_tp_aligned_hit": 0.43030303030303024,
+        "iso_tp_strict_hit": 0.34545454545454546,
+        "pick_d_prime": null,
+        "pick_c": null,
+        "iso_aligned_d_prime": null,
+        "iso_aligned_c": null,
+        "iso_strict_d_prime": null,
+        "iso_strict_c": null,
+        "delta_d_aligned": null,
+        "delta_c_aligned": null,
+        "delta_d_strict": null,
+        "delta_c_strict": null
+      },
+      "relabel_hidden_right_drop_broken": {
+        "n_ta": 67,
+        "n_tp": 56,
+        "pick_ta_fa": 0.6268656716417911,
+        "iso_ta_fa": 0.3582089552238806,
+        "pick_tp_hit": 0.5357142857142857,
+        "iso_tp_aligned_hit": 0.4404761904761904,
+        "iso_tp_strict_hit": 0.35714285714285715,
+        "pick_d_prime": null,
+        "pick_c": null,
+        "iso_aligned_d_prime": null,
+        "iso_aligned_c": null,
+        "iso_strict_d_prime": null,
+        "iso_strict_c": null,
+        "delta_d_aligned": null,
+        "delta_c_aligned": null,
+        "delta_d_strict": null,
+        "delta_c_strict": null
+      }
+    }
   }
 }

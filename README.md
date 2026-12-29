@@ -2,7 +2,7 @@
 
 **When every answer is wrong, will an AI judge still pick one?**
 
-This repository has the code, data and papers for two studies by Chaitanya Sharma. The latest paper is **"Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together"** ([PDF](v2/paper_conf/Lineups-Without-a-Culprit-v2.7.pdf)).
+This repository has the code, data and papers for two studies by Chaitanya Sharma. The latest paper is **"Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together"** ([PDF](v2/paper_conf/Lineups-Without-a-Culprit-v2.8.pdf)).
 
 ## The idea in one minute
 
@@ -70,7 +70,7 @@ The first line checks that the locked files were not changed after the tests wer
 These are the things to keep in mind when you read the results:
 
 - **Which judges and tasks.** The first study used two judges from one company (Anthropic) and only math problems with one final answer. The second study adds judges from two other companies and a science task, but the science task is small (10 papers).
-- **Labels.** "Right" and "wrong" come from automatic grading with two separate graders. The author then checked 92 labels by hand, without seeing the automatic labels (`v2/audit/`). This found one more pool in the hard group where an answer was actually correct, written in a different order (`arxivmath-0526_11`). Without that pool, the headline becomes 61.8% vs 29.1% on 55 problems (was 62.5% vs 30.4% on 56). The gap stays the same size.
+- **Labels.** "Right" and "wrong" come from automatic grading with two separate graders. The author made one quick blind pass over 92 labels, and an AI model then rechecked them (`v2/audit/`). This found no new errors in the 56 problems behind the headline, but it is not a careful independent human audit, and it covered only 32 of those 56. The planned hard group of 90 still has 6 pools known to hold a correct answer; without them the gap is 57.1% vs 32.1%.
 - **Planned tests.** "Planned" means the plan was saved and locked with a SHA-256 fingerprint before the judges were called. It was not filed with a public registry.
 - **First-study history.** Some commit hashes in the first paper point to the private working repository, so you cannot check those dates from here.
 - **Who&When logs.** The original logs in `exps/screens/s5_whowhen/` are not included because that dataset has no licence. Run `build.py` in that folder to rebuild them. Our labels and the judge replies are included.

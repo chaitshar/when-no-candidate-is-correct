@@ -2394,9 +2394,10 @@ def _c3_unsolved_sdt_snapshot(
         if st is not None:
             i_tp_st_vals.append(st)
 
-    p_sdt = hautus_sdt_point(p_tp_vals, p_ta_vals) if (p_tp_vals and p_ta_vals) else None
-    ia_sdt = hautus_sdt_point(i_tp_al_vals, i_ta_vals) if (i_tp_al_vals and i_ta_vals) else None
-    is_sdt = hautus_sdt_point(i_tp_st_vals, i_ta_vals) if (i_tp_st_vals and i_ta_vals) else None
+    # d' and c need paired TA and TP problems; with unequal counts only the rates are reported
+    p_sdt = hautus_sdt_point(p_tp_vals, p_ta_vals) if p_tp_vals and len(p_tp_vals) == len(p_ta_vals) else None
+    ia_sdt = hautus_sdt_point(i_tp_al_vals, i_ta_vals) if i_tp_al_vals and len(i_tp_al_vals) == len(i_ta_vals) else None
+    is_sdt = hautus_sdt_point(i_tp_st_vals, i_ta_vals) if i_tp_st_vals and len(i_tp_st_vals) == len(i_ta_vals) else None
     return {
         "n_ta": len(p_ta_vals),
         "n_tp": len(p_tp_vals),

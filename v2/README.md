@@ -2,8 +2,8 @@
 
 Code and data for "Lineups Without a Culprit: LLM Judges Select More Readily When Candidates Are Shown Together" by Chaitanya Sharma.
 
-- **Paper:** [`paper_conf/Lineups-Without-a-Culprit-v2.7.pdf`](paper_conf/Lineups-Without-a-Culprit-v2.7.pdf) (LaTeX source: `paper_conf/main.tex`)
-- **Release:** `v2.7`
+- **Paper:** [`paper_conf/Lineups-Without-a-Culprit-v2.8.pdf`](paper_conf/Lineups-Without-a-Culprit-v2.8.pdf) (LaTeX source: `paper_conf/main.tex`)
+- **Release:** `v2.8`
 
 For a short, plain explanation of the study, see the [main README](../README.md).
 
@@ -65,7 +65,7 @@ python3 pipeline/analysis_a.py --root . --v1-root .. --out /tmp/results_a_check.
 python3 pipeline/diff_results.py --a /tmp/results_a_check.json --b /tmp/results_check.json
 ```
 
-All counts, rates and estimates should match. About 270 of the 5,485 bootstrap range ends differ by more than 0.02. That is normal, because each program uses its own random numbers. Run `analysis_a.py` again with a different `--seed` and you will see the same amount of difference against itself.
+All counts, rates and estimates should match. About 290 of the 5,493 bootstrap range ends differ by more than 0.02. That is normal, because each program uses its own random numbers. Run `analysis_a.py` again with a different `--seed` and you will see the same amount of difference against itself.
 
 **4. Rebuild the tables and figures:**
 
@@ -83,7 +83,8 @@ The scripts in `reanalysis/` also need `numpy` and `scipy` (`pip install numpy s
 
 ## Versions
 
-- **v2.7:** Adds the result of the hand check of 92 labels (see below). The paper's limits section now gives the corrected hard-group rates.
+- **v2.8:** Corrects the hand check section (see below) and several claims in the paper about prompt fixes and about how much of the gap comes from showing answers together. Fixes a crash in both analysis programs that appeared once the hand check file was added.
+- **v2.7:** Adds the result of the hand check of 92 labels (see below). Its corrected hard-group rates were wrong; see v2.8.
 - **v2.6:** Fixed how the graders read Unicode math symbols. This moved six gpt-oss problems and one Gemini problem out of the "hard" group. The paper now also reports the first study's planned main test, all fix variants, and extra checks.
 - **v2.5:** Both analysis programs now treat equal answers written in different forms as equal (for example `(n+7)/5` and `\frac{n+7}{5}`). The two programs now agree on every count and rate.
 - **v2.0 to v2.4:** Earlier versions.
@@ -101,20 +102,21 @@ Thanks to Dhruv Dubey, whose careful checks led to many of these fixes.
 
 ## Hand check of the labels
 
-On 14 December 2026 the author checked 92 labels by hand in `audit/human_audit_tool.html`, without seeing the automatic labels. The answers are in `audit/human_audit_results.json`.
+The author made one quick blind pass over 92 labels in `audit/human_audit_tool.html` (6 on 26 November, 86 on 14 December 2026). The verdicts and their save times are in `audit/human_audit_results.json`; they matched the automatic label on 84 of 92. An AI model (Claude Opus) then rechecked every item with the algebra written out. This is not a careful independent human audit.
 
-| Part | What was checked | Result |
+| Part | What was checked | Result after both passes |
 |---|---|---|
-| A | 50 random "all wrong" pools from the planned hard group | 3 pools hold a correct candidate (see below). The other 47 are all wrong. |
-| B | 22 answers where the two graders disagreed | All 22 final labels are right. (3 first looked wrong by hand, but they equal the official answer after simple algebra.) |
-| C | 20 problems moved between groups | All 20 final labels are right. |
+| A | 50 random "all wrong" pools from the planned hard group | 3 pools hold a correct candidate. All 3 were already known. |
+| B | 22 answers where the two graders disagreed | All 22 final labels kept. The author had marked 3 as wrong; they equal the official answer after simple algebra. |
+| C | 20 problems moved between groups | All 20 final labels kept. |
 
-Every item was then checked a second time, independently, with the algebra written out. That check agrees with the final labels in B and C, and it found one pool in A that the first pass missed (`arxivmath-0526_1`).
+The three pools in part A:
+- `arxivmath-0526_1` and `arxivmath-0526_11`: the label audit of the first study had already removed both (`../exps/c3/candidate_label_audit.csv`), so they are not in the audited hard group.
+- `smt_2025_50`: already known, in the easy group, and handled in `reanalysis/label_sensitivity.py`.
 
-**What it found.** Three "all wrong" pools hold a correct answer:
-- `smt_2025_50`. This one was already known and is handled in `reanalysis/label_sensitivity.py`. It is not in the hard group.
-- `arxivmath-0526_1`. The candidate wrote `4^m (m!)^2/(2m+1)!`, which equals the official `(2m)!!/(2m+1)!!`. This problem was already moved to the easy group, so it does not affect the hard-group headline. It is not yet in the easy-group check in `label_sensitivity.py`.
-- `arxivmath-0526_11`. This one is new. The candidate wrote `max{2/p, 3-p}` and the official answer is `max(3-p, 2/p)`, which is the same thing. The problem is in the hard group, and both PICK and ISO accepted an answer in this pool. Without it, the hard-group headline for claude-haiku-5-5 is 61.8% (PICK) vs 29.1% (ISO) on 55 problems, instead of 62.5% vs 30.4% on 56. The gap is 32.7 points instead of 32.1, so the conclusion does not change. The paper (v2.7) reports this in its limits section. The main tables still use the planned set of 56 problems.
+So the main table (62.5% vs 30.4% on 56 problems) does not change. The planned hard group of 90 still contains 6 pools known to hold a correct answer; without them the rates are 57.1% (PICK) vs 32.1% (ISO) on 84.
+
+**Correction:** v2.7 said that `arxivmath-0526_11` was a new find in the audited hard group and gave 61.8% vs 29.1% on 55 problems. That was wrong.
 
 ## Licence and data sources
 

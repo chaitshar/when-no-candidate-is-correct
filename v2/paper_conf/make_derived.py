@@ -190,8 +190,9 @@ for kind, kk in (("prereg", "p"), ("audited_sensitivity", "c")):
 
 # label sensitivity on the easy stratum (label_sensitivity.py)
 ls = json.loads((RA / "label_sensitivity.json").read_text())
-for key, cell in (("he", "C3 Haiku Easy (corr)"), ("se", "C3 Sonnet Easy (corr)")):
+for key, cell in (("he", "C3 Haiku Easy (corr)"), ("se", "C3 Sonnet Easy (corr)"), ("hp", "C3 Haiku Hard (prereg)")):
     x = ls[cell]
+    put(f"{key}_labk", len(x["flagged_in_cell"]))
     put(f"{key}_labn", x["n"])
     put(f"{key}_labfiso", r(x["F_iso"]))
     put(f"{key}_labfpick", r(x["F_pick"]))
